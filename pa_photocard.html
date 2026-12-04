@@ -48,113 +48,120 @@
     }
 
     /* =========================================================
-       임편(pa_) 초슬림 3요소 공통 헤더 (홈 · 중앙 로고 · 스마트스토어)
-       ========================================================= */
-    .pa-header {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      width: 100%;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--pa-sand);
-    }
+   임편(pa_) 초슬림 3요소 공통 헤더 (홈 · 중앙 로고 · N 스토어/스마트스토어)
+   ========================================================= */
+.pa-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pa-sand);
+}
 
-    .pa-header-inner {
-      max-width: 640px;
-      height: 62px;
-      margin: 0 auto;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-    }
+.pa-header-inner {
+  max-width: 640px;
+  height: 58px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
 
-    .pa-header-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: all 0.16s ease;
-      position: relative;
-      z-index: 2;
-    }
+.pa-header-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 78px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+  position: relative;
+  z-index: 2;
+}
 
-    .pa-header-home-btn {
-      background-color: var(--pa-ivory);
-      border: 1px solid var(--pa-sand);
-      color: var(--pa-brown);
-    }
-    .pa-header-home-btn:hover,
-    .pa-header-home-btn:active {
-      background-color: var(--pa-ivory-hover);
-      border-color: var(--pa-peach);
-      color: var(--pa-peach-deep);
-    }
+.pa-header-home-btn {
+  background-color: var(--pa-ivory);
+  border: 1px solid var(--pa-sand);
+  color: var(--pa-brown);
+}
+.pa-header-home-btn:hover,
+.pa-header-home-btn:active {
+  background-color: var(--pa-ivory-hover);
+  border-color: var(--pa-peach);
+  color: var(--pa-peach-deep);
+}
 
-    .pa-header-store-btn {
-      background-color: #F2FBF5;
-      border: 1px solid #C8EAD3;
-      color: #157A3D;
-    }
-    .pa-header-store-btn:hover,
-    .pa-header-store-btn:active {
-      background-color: #03C75A;
-      border-color: #03C75A;
-      color: #FFFFFF;
-    }
+.pa-header-store-btn {
+  background-color: #F2FBF5;
+  border: 1px solid #C8EAD3;
+  color: #157A3D;
+}
+.pa-header-store-btn:hover,
+.pa-header-store-btn:active {
+  background-color: #03C75A;
+  border-color: #03C75A;
+  color: #FFFFFF;
+}
 
-    .pa-store-badge-n {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
-      background-color: #03C75A;
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 900;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .pa-header-store-btn:hover .pa-store-badge-n {
-      background-color: #FFFFFF;
-      color: #03C75A;
-    }
+.pa-store-badge-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background-color: #03C75A;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.pa-header-store-btn:hover .pa-store-badge-n {
+  background-color: #FFFFFF;
+  color: #03C75A;
+}
 
-    .pa-logo-link {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      z-index: 1;
-    }
+.pa-store-label-pc { display: none; }
+.pa-store-label-mo { display: inline; }
 
-    .pa-logo-img {
-      height: 34px;
-      width: auto;
-      max-width: 165px;
-      object-fit: contain;
-      display: block;
-    }
+.pa-logo-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 1;
+}
 
-    @media (min-width: 768px) {
-      .pa-header-inner { height: 74px; max-width: 660px; padding: 0 24px; }
-      .pa-header-pill-btn { height: 40px; padding: 0 15px; font-size: 13.5px; gap: 6px; }
-      .pa-logo-img { height: 42px; max-width: 230px; }
-    }
+.pa-logo-img {
+  height: 30px;
+  width: auto;
+  max-width: 142px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .pa-header-inner { height: 74px; max-width: 660px; padding: 0 24px; }
+  .pa-header-pill-btn { min-width: 118px; height: 40px; padding: 0 15px; font-size: 13.5px; gap: 6px; }
+  .pa-store-badge-n { width: 16px; height: 16px; font-size: 10px; }
+  .pa-store-label-pc { display: inline; }
+  .pa-store-label-mo { display: none; }
+  .pa-logo-img { height: 42px; max-width: 230px; }
+}
 
     /* =========================================================
        편집기 메인 카드 컨테이너
@@ -2051,25 +2058,26 @@
 
   <!-- 임편(pa_) 초슬림 3요소 공통 헤더 -->
   <header class="pa-header">
-    <div class="pa-header-inner">
-      <!-- 1. 좌측: 홈(품목선택) 버튼 -->
-      <a href="pa_editor.html" class="pa-header-pill-btn pa-header-home-btn" aria-label="품목 선택 홈으로 이동">
-        <span>🏠</span>
-        <span>홈</span>
-      </a>
+  <div class="pa-header-inner">
+    <!-- 1. 좌측: 홈 버튼 -->
+    <a href="pa_editor.html" class="pa-header-pill-btn pa-header-home-btn" aria-label="피스아틀리에 셀프편집실 홈으로 이동">
+      <span>🏠</span>
+      <span>홈</span>
+    </a>
 
-      <!-- 2. 중앙: 브랜드 로고 -->
-      <a href="pa_editor.html" class="pa-logo-link" aria-label="피스아틀리에 셀프편집실 홈으로 이동">
-        <img src="logo.jpg" alt="Piece Atelier 피스아틀리에" class="pa-logo-img" />
-      </a>
+    <!-- 2. 중앙: 브랜드 로고 -->
+    <a href="pa_editor.html" class="pa-logo-link" aria-label="피스아틀리에 셀프편집실 홈으로 이동">
+      <img src="logo.jpg" alt="Piece Atelier 피스아틀리에" class="pa-logo-img" />
+    </a>
 
-      <!-- 3. 우측: 네이버 스마트스토어 바로가기 -->
-      <a href="https://smartstore.naver.com/pieceatelier" target="_blank" rel="noopener" class="pa-header-pill-btn pa-header-store-btn" aria-label="네이버 스마트스토어 바로가기">
-        <span class="pa-store-badge-n">N</span>
-        <span>스마트스토어</span>
-      </a>
-    </div>
-  </header>
+    <!-- 3. 우측: 네이버 스토어 바로가기 (모바일: N 스토어 / PC: N 스마트스토어) -->
+    <a href="https://smartstore.naver.com/pieceatelier" target="_blank" rel="noopener" class="pa-header-pill-btn pa-header-store-btn" aria-label="네이버 스마트스토어 바로가기">
+      <span class="pa-store-badge-n">N</span>
+      <span class="pa-store-label-mo">스토어</span>
+      <span class="pa-store-label-pc">스마트스토어</span>
+    </a>
+  </div>
+</header>
 
   <!-- 포토카드 편집기 본문 컨테이너 -->
   <main class="pa-editor-wrap">
