@@ -339,7 +339,6 @@
       color: var(--pa-brown);
     }
 
-    /* [버튼 1] 이미 결제를 완료한 고객님 — 은은한 연피치 크림 톤 */
     .pa-choice-btn.is-paid-cta {
       background: linear-gradient(135deg, #FFF7F5 0%, #FAF5F0 100%);
       border: 1.5px solid #E9B8AE;
@@ -356,7 +355,6 @@
       box-shadow: 0 2px 0 #EBD6CE;
     }
 
-    /* [버튼 2] 먼저 자유롭게 편집해보고 싶어요 — 차분한 화이트·아이보리 톤 */
     .pa-choice-btn.is-trial-cta {
       background-color: #FFFFFF;
       border: 1.5px solid var(--pa-sand-strong);
@@ -419,7 +417,6 @@
       display: block;
     }
 
-    /* 우측 액션 알약(Pill) 배지 — 은은한 톤 통일 */
     .pa-choice-pill-action {
       flex-shrink: 0;
       display: inline-flex;
@@ -455,7 +452,6 @@
       color: var(--pa-brown);
     }
 
-    /* 1단계 하단 접수 수량 및 편집 도움 안내 카드 (시선 방해 없도록 차분한 톤) */
     .pa-step1-info-card {
       margin-top: 20px;
       background-color: #FAF8F5;
@@ -644,6 +640,7 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .pa-sub-btn:hover { background-color: #F3EDE4; }
 
     .pa-text-skip-btn {
       display: block;
@@ -841,7 +838,7 @@
     }
 
     /* =========================================================
-       1~5단계 실시간 예상 금액 바 (모바일 고정 따라오기 + PC 카드 하단)
+       1~5단계 실시간 예상 금액 바
        ========================================================= */
     .pa-live-price-bar {
       display: none;
@@ -920,7 +917,7 @@
     }
 
     /* =========================================================
-       4단계: 확정 시안 구도 최종 확인 가로 스와이프 갤러리 (방식 A)
+       4단계: 확정 시안 구도 최종 확인 가로 스와이프 갤러리
        ========================================================= */
     .pa-step4-preview-box {
       background-color: #231C18;
@@ -1099,14 +1096,6 @@
     }
     .pa-input:focus { border-color: var(--pa-peach-deep); background-color: #FFFDFC; }
 
-    .pa-radio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .pa-radio-card {
-      padding: 11px 8px; border-radius: 11px; border: 1.5px solid var(--pa-sand);
-      background-color: var(--pa-ivory); text-align: center; font-size: 12.5px;
-      font-weight: 700; color: var(--pa-brown); cursor: pointer;
-    }
-    .pa-radio-card.selected { background-color: var(--pa-peach-soft); border-color: var(--pa-peach-deep); color: var(--pa-peach-deep); }
-
     .pa-consent-box {
       background-color: #FAF7F2;
       border: 1.5px solid var(--pa-sand-strong);
@@ -1236,23 +1225,120 @@
     }
 
     /* =========================================================
-       6단계: 완료 화면 (2트랙 분리) & 카카오톡 복사·QR 안내 모달
+       6단계: 간소화된 한 페이지 통합 완료 화면
        ========================================================= */
-    .pa-complete-box { text-align: center; padding: 6px 2px; }
+    .pa-complete-box { text-align: center; padding: 4px 2px; }
 
-    .pa-done-notice-card {
+    /* 접수코드 미리보기 박스 (최상단 배치) */
+    .pa-km-clip-box {
       background-color: var(--pa-ivory);
-      border: 1.5px solid var(--pa-sand-strong);
-      border-radius: 16px;
-      padding: 15px 14px;
-      margin: 14px 0;
+      border: 1.5px dashed var(--pa-peach-deep);
+      border-radius: 13px;
+      padding: 13px 14px;
       text-align: left;
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.6;
       color: var(--pa-brown);
+      white-space: pre-line;
+      margin-top: 10px;
+      margin-bottom: 14px;
     }
-    .pa-done-notice-card p { margin: 0 0 9px; }
-    .pa-done-notice-card p:last-child { margin-bottom: 0; }
+
+    /* 클립보드 복사 완료 알약 배지 (박스 아래 배치 + 충분한 여백) */
+    .pa-km-badge {
+      display: inline-block;
+      background-color: #DCFCE7;
+      color: #14532D;
+      border: 1px solid #A7F3D0;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin: 0 0 10px;
+    }
+
+    /* 가벼운 텍스트 링크형 재복사 버튼 */
+    .pa-recopy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--pa-peach-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 4px 6px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .pa-recopy-link-btn:hover { color: var(--pa-brown); }
+
+    /* 버튼 터치 유도 손가락 아이콘 애니메이션 */
+    @keyframes paTapHint {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-2px) scale(1.14); }
+      70% { transform: translateY(1px) scale(0.96); }
+    }
+    .pa-tap-hand-icon {
+      display: inline-block;
+      font-size: 17px;
+      line-height: 1;
+      animation: paTapHint 1.4s ease-in-out infinite;
+    }
+
+    /* 단일 통합 유의사항 & 붙여넣기 안내 카드 */
+    .pa-done-unified-card {
+      background-color: #FFFDF8;
+      border: 1.5px solid var(--pa-sand-strong);
+      border-radius: 14px;
+      padding: 14px 14px;
+      margin-top: 16px;
+      margin-bottom: 14px;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: var(--pa-brown);
+    }
+    .pa-done-unified-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--pa-peach-deep);
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .pa-done-unified-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* 창 너비와 관계없이 항상 노출되는 QR 코드 안내 카드 (1.5배 확대) */
+    .pa-done-pc-qr-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: #FAF7F2;
+      border: 1px solid var(--pa-sand);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .pa-done-pc-qr-thumb {
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1.5px solid var(--pa-sand-strong);
+      background: #FFFFFF;
+      padding: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(61, 43, 31, 0.06);
+    }
 
     .pa-order-receipt-card {
       background-color: #F4FBF7;
@@ -1272,9 +1358,9 @@
       background-color: #FFFFFF;
       border: 1px solid #D1FAE5;
       border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 12.5px;
-      line-height: 1.6;
+      padding: 12px 13px;
+      font-size: 13px;
+      line-height: 1.65;
       color: var(--pa-brown);
       white-space: pre-line;
       margin-bottom: 10px;
@@ -1300,50 +1386,79 @@
       box-shadow: 0 4px 0 #029E47, 0 8px 18px rgba(3, 199, 90, 0.25);
     }
 
+    /* 미결제 고객 하단 상담 유도 카드 (타이틀 크기 확대 & 배지 포인트) */
     .pa-kakao-action-card {
-      background-color: #FFFDF2;
-      border: 1.5px solid #F2DF7E;
+      background: linear-gradient(135deg, #FFFDF2 0%, #FFF9DF 100%);
+      border: 1.5px solid #EED468;
       border-radius: 16px;
-      padding: 15px 14px;
-      margin-top: 14px;
+      padding: 16px 15px;
+      margin-top: 15px;
       text-align: left;
+      box-shadow: 0 4px 12px rgba(230, 206, 0, 0.08);
+    }
+    .pa-kakao-consult-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #FFF0A6;
+      border: 1px solid #E5C84B;
+      color: #5C4300;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .pa-kakao-consult-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--pa-brown);
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .pa-kakao-consult-highlight {
+      background: linear-gradient(transparent 58%, #FFE866 58%);
+      padding: 0 2px;
     }
     .pa-kakao-action-text {
       font-size: 12.5px;
-      line-height: 1.55;
+      line-height: 1.58;
       color: #4A3828;
-      margin: 0 0 11px;
+      margin: 0 0 12px;
     }
     .pa-kakao-go-btn {
       width: 100%;
-      min-height: 46px;
-      padding: 11px 14px;
-      border-radius: 13px;
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: 14px;
       border: 1.5px solid #E6CE00;
       background-color: #FEE500;
       color: #3C1E1E;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      box-shadow: 0 4px 0 #D9C200, 0 8px 16px rgba(230, 206, 0, 0.2);
     }
+    .pa-kakao-go-btn:hover { background-color: #FCDD00; }
 
     .pa-hours-pill {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 2px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--pa-brown-sub);
       background-color: var(--pa-ivory);
       border: 1px solid var(--pa-sand);
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
-    /* 카카오톡 복사 & PC/모바일 안내 팝업 모달 */
+    /* 카카오톡 복사 & PC/모바일 안내 팝업 모달 (대용량 원본 및 미결제 상담용) */
     .pa-kakao-modal {
       display: none;
       position: fixed;
@@ -1368,29 +1483,7 @@
       max-height: 90vh;
       overflow-y: auto;
     }
-    .pa-km-badge {
-      display: inline-block;
-      background-color: #DCFCE7;
-      color: #14532D;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
     .pa-km-title { margin: 0 0 8px; font-size: 17.5px; font-weight: 800; color: var(--pa-brown); }
-    .pa-km-clip-box {
-      background-color: var(--pa-ivory);
-      border: 1.5px dashed var(--pa-peach-deep);
-      border-radius: 12px;
-      padding: 11px 12px;
-      text-align: left;
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--pa-brown);
-      white-space: pre-line;
-      margin-bottom: 8px;
-    }
     .pa-km-recopy-btn {
       width: 100%;
       height: 36px;
@@ -1404,7 +1497,6 @@
       margin-bottom: 12px;
     }
     .pa-km-recopy-btn:hover { background-color: #FADCD5; }
-
     .pa-km-guide {
       background-color: #FFFDF5;
       border: 1px solid #F2DF7E;
@@ -1417,7 +1509,7 @@
       margin-bottom: 12px;
     }
     .pa-km-pc-qr {
-      display: none;
+      display: block;
       background-color: #FAF7F2;
       border: 1px solid var(--pa-sand);
       border-radius: 12px;
@@ -1425,12 +1517,9 @@
       margin-bottom: 12px;
       text-align: center;
     }
-    @media (min-width: 768px) {
-      .pa-km-pc-qr { display: block; }
-    }
     .pa-km-qr-img {
-      width: 200px;
-      height: 200px;
+      width: 190px;
+      height: 190px;
       object-fit: contain;
       border-radius: 14px;
       border: 1.5px solid var(--pa-sand-strong);
@@ -1438,7 +1527,6 @@
       padding: 8px;
       margin: 0 auto 10px;
       display: block;
-      box-shadow: 0 4px 12px rgba(61, 43, 31, 0.08);
     }
   </style>
 </head>
@@ -1446,18 +1534,15 @@
   <!-- 임편(pa_) 초슬림 3요소 공통 헤더 -->
   <header class="pa-header">
   <div class="pa-header-inner">
-    <!-- 1. 좌측: 홈 버튼 -->
     <a href="pa_editor.html" class="pa-header-pill-btn pa-header-home-btn" aria-label="피스아틀리에 셀프편집실 홈으로 이동">
       <span>🏠</span>
       <span>홈</span>
     </a>
 
-    <!-- 2. 중앙: 브랜드 로고 -->
     <a href="pa_editor.html" class="pa-logo-link" aria-label="피스아틀리에 셀프편집실 홈으로 이동">
       <img src="logo.jpg" alt="Piece Atelier 피스아틀리에" class="pa-logo-img" />
     </a>
 
-    <!-- 3. 우측: 네이버 스토어 바로가기 (모바일: N 스토어 / PC: N 스마트스토어) -->
     <a href="https://smartstore.naver.com/pieceatelier" target="_blank" rel="noopener" class="pa-header-pill-btn pa-header-store-btn" aria-label="네이버 스마트스토어 바로가기">
       <span class="pa-store-badge-n">N</span>
       <span class="pa-store-label-mo">스토어</span>
@@ -1511,7 +1596,6 @@
           </button>
         </div>
 
-        <!-- 접수 수량 및 편집 도움 안내 카드 -->
         <div class="pa-step1-info-card">
           <div class="pa-step1-info-header">
             <span>📌</span>
@@ -1591,7 +1675,7 @@
           <input type="file" id="paPhotoInput" accept="image/*" style="display:none;" />
 
           <div class="pa-tip-banner" style="margin-bottom:0;">
-            🔒 업로드하신 원본 사진은 화질 손실 없이 원본 그대로 전달되어 인쇄 제작에만 사용되며, 출고 완료 후 즉시 파기됩니다.
+            🔒 업로드하신 사진은 제작에만 사용되며, 출고 완료 후 파기됩니다.
           </div>
         </div>
 
@@ -1611,12 +1695,12 @@
           <div class="pa-ed-highlight-guide">
             <span style="font-size:15px; line-height:1.3;">⚠️</span>
             <div>
-              <strong>구도 및 색감 안내:</strong> 노란 점선 안쪽 구도를 기준으로 제작되나, 공정 특성상 약간의 위치 오차가 발생할 수 있으며, 보시는 화면(디스플레이)과 실제 결과물 간 약간의 색감 차이가 있을 수 있습니다.
+              <strong>구도 및 색감 안내:</strong> 사진은 편집 사각창 전체에 가득차도록 배치해 주세요. 공정상 가장자리 부분까지 있어야 여백없이 깔끔한 결과물이 나옵니다. 보시는 화면(디스플레이)과 실제 결과물 간 약간의 색감 차이가 있을 수 있습니다.
             </div>
           </div>
 
           <div class="pa-ed-status-row">
-            <span id="paQualityBadge" class="pa-qual-badge pa-qual-best">1단계: 최상·초고화질</span>
+            <span id="paQualityBadge" class="pa-qual-badge pa-qual-best">1단계: 최상·추천 화질</span>
             <span style="color:var(--pa-brown-sub);">노란 점선(약 2mm) 기준 정면 노출</span>
           </div>
 
@@ -1651,7 +1735,6 @@
           <p class="pa-event-promo-desc" id="paEventPromoDesc"></p>
         </div>
 
-        <!-- 확정 시안 구도 최종 확인 가로 스와이프 갤러리 (방식 A) -->
         <div class="pa-step4-preview-box" id="paStep4PreviewBox" style="display:none;">
           <div class="pa-step4-preview-head">
             <span class="pa-step4-preview-title">🔍 확정한 시안 구도 최종 확인</span>
@@ -1668,7 +1751,7 @@
       <!-- PAGE 5: 최종 확인 + 스마트스토어 결제 안내 + 3중 필수 동의 증빙 -->
       <section class="pa-step-page" id="paPage5">
         <h2 class="pa-page-title">마지막으로 접수 정보를 입력해 주세요</h2>
-        <p class="pa-page-desc" id="paStep5Subtitle">입력하신 내용과 편집된 시안이 피스아틀리에 제작팀으로 전송됩니다.</p>
+        <p class="pa-page-desc" id="paStep5Subtitle">입력하신 내용으로 보내주신 시안과 주문정보를 확인합니다.</p>
 
         <div class="pa-summary-box" id="paFinalSummaryBox"></div>
 
@@ -1692,16 +1775,8 @@
             <label class="pa-form-label" for="paOrderNo">네이버 주문번호 (선택)</label>
             <input type="text" class="pa-input" id="paOrderNo" placeholder="주문번호를 아시면 입력해 주세요" />
           </div>
-          <div class="pa-form-group">
-            <label class="pa-form-label">진행 방식 선택</label>
-            <div class="pa-radio-grid" id="paConsultGrid">
-              <div class="pa-radio-card selected" data-consult="paid_direct">상담 없이 바로 제작</div>
-              <div class="pa-radio-card" data-consult="paid_consult">카톡 시안 확인 후 제작</div>
-            </div>
-          </div>
         </div>
 
-        <!-- 3중 필수 동의 증빙 체크박스 -->
         <div class="pa-consent-box">
           <label class="pa-consent-all">
             <input type="checkbox" id="paConsentAll" />
@@ -1728,38 +1803,56 @@
         </button>
       </section>
 
-      <!-- PAGE 6: 접수 완료 화면 (결제완료 / 미결제 2트랙 분리) -->
+      <!-- PAGE 6: 간소화된 한 페이지 통합 접수 완료 화면 -->
       <section class="pa-step-page" id="paPageComplete">
         <div class="pa-complete-box">
-          <div style="font-size:40px; margin-bottom:6px;">🎉</div>
+          <div style="font-size:36px; margin-bottom:4px;">🎉</div>
           <h2 class="pa-page-title">시안 접수가 완료되었습니다!</h2>
-          <p class="pa-page-desc" id="paCompleteDesc" style="margin-bottom:8px;"></p>
+          <p class="pa-page-desc" id="paCompleteDesc" style="margin-bottom:12px; display:none;"></p>
 
-          <!-- [트랙 A] 결제 완료 고객 전용 안내 카드 -->
+          <!-- 결제 완료 고객: 접수코드 박스 → 복사 배지 → 재복사 → 카톡 전송 버튼 → 통합 유의사항 → 상시 QR -->
           <div id="paPaidCompleteArea" style="display:none;">
-            <div class="pa-done-notice-card">
-              <p>✅ <b>결제하신 주문 건과 매칭되어 제작이 준비됩니다.</b><br />
-              담당자 확인 후 <b>제작이 시작되면 카카오톡 알림톡이 발송</b>됩니다.</p>
-              <p>⚠️ <b>꼭 확인해 주세요!</b><br />
-              스마트스토어 주문자 성함·연락처와 다르게 접수하셨거나, <b>영업일 기준 1일 이내 제작 시작 알림톡을 받지 못하신 경우</b> 카카오톡 채널로 주문자명을 꼭 알려주세요.</p>
+            <div class="pa-km-clip-box" id="paPaidClipText"></div>
+
+            <div>
+              <span class="pa-km-badge" id="paPaidCopyBadge">✓ 접수코드가 클립보드에 복사되었습니다.</span>
             </div>
 
-            <div style="background-color:#FAF7F2; border:1px solid #EAE1D5; border-radius:14px; padding:12px 13px; margin-bottom:12px; font-size:12.5px; line-height:1.55; color:#5E4E42; text-align:left;">
-              안내 내용을 확인하셨다면 그대로 종료하셔도 되며, 담당자의 빠른 확인을 원하실 경우 접수코드를 복사해 카카오톡으로 전달해 주실 수 있습니다.
+            <div>
+              <button type="button" class="pa-recopy-link-btn" id="paPaidRecopyBtn">📋 접수코드 다시 복사하기 (자동복사 안될 시)</button>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <button type="button" id="paPaidFinishBtn" style="width:100%; min-height:50px; padding:12px 16px; border-radius:14px; border:1.5px solid #D97E6E; background:linear-gradient(135deg, #F3B3A7 0%, #E28B7B 100%); color:#FFFFFF; font-size:14.5px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 #B95B4B, 0 8px 18px rgba(212, 114, 97, 0.24);">
-                ✓ 확인했습니다 (알림톡 미수신 시 연락드릴게요)
-              </button>
+            <a href="http://pf.kakao.com/_gHxmGX/chat" target="_blank" rel="noopener" class="pa-kakao-go-btn" style="text-decoration:none;">
+              <span>💬 카카오톡 채팅창에 접수코드 올리기</span>
+              <span class="pa-tap-hand-icon" aria-hidden="true">👆</span>
+            </a>
 
-              <button type="button" id="paPaidKakaoBtn" style="width:100%; min-height:50px; padding:12px 16px; border-radius:14px; border:1.5px solid #E6CE00; background-color:#FEE500; color:#3C1E1E; font-size:14.5px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 #D9C200, 0 8px 18px rgba(230, 206, 0, 0.24); display:flex; align-items:center; justify-content:center; gap:6px;">
-                <span>💬 접수코드 복사 &amp; 카카오톡으로 전달하기</span>
-              </button>
+            <div class="pa-done-unified-card">
+              <p class="pa-done-unified-title">📌 꼭! 확인해 주세요!</p>
+              <ul class="pa-done-unified-list">
+                <li>카카오톡 채널의 채팅창으로 <b>[붙여넣기]</b>(PC는 <b>Ctrl+V</b>) 후 전송해 주시면 주문 내역 확인 후 제작이 준비됩니다.</li>
+                <li>스마트스토어 주문자 성함·연락처와 다르게 접수하신 경우 제작진행이 안될 수 있으니, 채팅창에 꼭 말씀해 주세요.</li>
+              </ul>
+            </div>
+
+            <div class="pa-done-pc-qr-card">
+              <img src="kakao-qr.jpg" alt="피스아틀리에 카카오톡 채널 QR코드" class="pa-done-pc-qr-thumb" onerror="this.parentElement.style.display='none'" />
+              <div style="font-size:12.5px; line-height:1.55; color:var(--pa-brown);">
+                <b>💻 PC에서 접속 중이신가요?</b><br />
+                스마트폰 카메라로 QR코드를 스캔하시거나, PC 카카오톡에서 <b>'피스아틀리에'</b> 채널을 검색해 붙여넣기 해주세요.
+              </div>
+            </div>
+
+            <div class="pa-hours-pill">
+              🕒 상담 운영시간: 평일 09:30 ~ 18:00 (주말 · 법정공휴일 휴무)
+            </div>
+
+            <div style="margin-top:12px;">
+              <button type="button" class="pa-sub-btn" id="paPaidCloseBtn">닫기</button>
             </div>
           </div>
 
-          <!-- [트랙 B] 미결제 고객 전용 안내 카드 -->
+          <!-- 미결제 고객: 스마트스토어 안내 & 상담 강조 화면 -->
           <div id="paUnpaidCompleteArea" style="display:none;">
             <div class="pa-order-receipt-card">
               <div class="pa-order-receipt-title">📋 스마트스토어에서 이렇게 주문해 주세요</div>
@@ -1774,22 +1867,23 @@
             </button>
 
             <div class="pa-kakao-action-card">
+              <span class="pa-kakao-consult-badge">💬 결제 전 1:1 맞춤 상담</span>
+              <strong class="pa-kakao-consult-title"><span class="pa-kakao-consult-highlight">상담 후 결제</span>하고 싶으신가요?</strong>
               <p class="pa-kakao-action-text">
-                <b>상담 후 결제하고 싶으신가요?</b><br />
                 접수 내용을 토대로 상담 후 결정하고 싶으시면 아래 카카오톡 버튼을 눌러 상담을 시작해 주세요. 담당자가 영업시간 내 확인하여 친절히 상담드리겠습니다.
               </p>
               <button type="button" class="pa-kakao-go-btn" id="paUnpaidKakaoBtn">
                 <span>💬 접수내용 복사 &amp; 카카오톡 상담하러 가기</span>
               </button>
             </div>
-          </div>
 
-          <div class="pa-hours-pill">
-            🕒 상담 운영시간: 평일 09:30 ~ 18:00 (주말 · 법정공휴일 휴무)
-          </div>
+            <div class="pa-hours-pill" style="margin-top:14px;">
+              🕒 상담 운영시간: 평일 09:30 ~ 18:00 (주말 · 법정공휴일 휴무)
+            </div>
 
-          <div style="margin-top:12px;">
-            <a href="pa_editor.html" class="pa-text-skip-btn">품목 선택(홈)으로 돌아가기</a>
+            <div style="margin-top:12px;">
+              <a href="pa_editor.html" class="pa-text-skip-btn">품목 선택(홈)으로 돌아가기</a>
+            </div>
           </div>
         </div>
       </section>
@@ -1808,11 +1902,11 @@
     </div>
   </main>
 
-  <!-- 전송 중 실시간 로딩 오버레이 & 프로그레스 바 + 안심 안내 문구 -->
+  <!-- 전송 중 실시간 로딩 오버레이 -->
   <div class="pa-loading-overlay" id="paLoadingOverlay" role="alertdialog" aria-modal="true" aria-labelledby="paLoadingTitle">
     <div class="pa-loading-box">
       <div class="pa-spinner" aria-hidden="true"></div>
-      <h3 class="pa-loading-title" id="paLoadingTitle">인쇄용 원본과 시안을 안전하게 전송하고 있습니다</h3>
+      <h3 class="pa-loading-title" id="paLoadingTitle">고화질 인쇄용 시안을 안전하게 전송하고 있습니다</h3>
       <p class="pa-loading-sub" id="paLoadingSub">잠시만 기다려 주세요. 창을 닫지 마세요.</p>
       <div class="pa-loading-bar-bg">
         <div class="pa-loading-bar-fill" id="paLoadingBarFill"></div>
@@ -1832,7 +1926,7 @@
     </div>
   </div>
 
-  <!-- 카카오톡 복사 내용 확인 & 모바일/PC 접속 안내 팝업 모달 -->
+  <!-- 카카오톡 복사 내용 확인 & 모바일/PC 접속 안내 팝업 모달 (대용량 원본 및 미결제 상담용) -->
   <div class="pa-kakao-modal" id="paKakaoModal" role="dialog" aria-modal="true" aria-labelledby="paKmTitle">
     <div class="pa-kakao-modal-box">
       <span class="pa-km-badge" id="paKmCopyBadge">✓ 클립보드 자동 복사 완료</span>
@@ -1846,7 +1940,6 @@
         카카오톡 채팅방이 열리면 입력창을 길게 눌러 <b>[붙여넣기]</b>(PC는 <b>Ctrl+V</b>) 후 전송해 주시면 담당자가 영업시간(평일 09:30~18:00, 주말·공휴일 휴무) 내 확인하여 안내해 드립니다.
       </div>
 
-      <!-- PC 화면 전용 QR코드(kakao-qr.jpg) & 검색 안내 -->
       <div class="pa-km-pc-qr">
         <img src="kakao-qr.jpg" alt="피스아틀리에 카카오톡 채널 QR코드" class="pa-km-qr-img" onerror="this.style.display='none'" />
         <div style="font-size:12px; line-height:1.5; color:var(--pa-brown);">
@@ -1857,7 +1950,8 @@
 
       <div style="display:flex; flex-direction:column; gap:8px;">
         <a href="http://pf.kakao.com/_gHxmGX/chat" target="_blank" rel="noopener" class="pa-kakao-go-btn" style="text-decoration:none;">
-          <span>💬 카카오톡 채널 채팅창 열기 →</span>
+          <span>💬 카카오톡 채팅창에 접수코드 올리기</span>
+          <span class="pa-tap-hand-icon" aria-hidden="true">👆</span>
         </a>
         <button type="button" class="pa-sub-btn" id="paKmCloseBtn">닫기</button>
       </div>
@@ -1869,16 +1963,15 @@
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxC19rC4KewpKY-jOTYBmyaWTRd5FCoedR2ZZ9pduZcPZ4uOsdKTLfVOsa0vwYtSbzCQw/exec";
     const HUB_URL = "pa_editor.html";
 
-    // 스마트스토어 상품 URL (개설 후 입력)
     const STORE_URL_A = "";
     const STORE_URL_B = "";
     const STORE_URL_C = "";
 
     const ENABLE_2PLUS1_EVENT = true;
-    const MAX_CART_ITEMS_PER_ORDER = 9; // 2+1 × 3세트 (증정 포함 최대 9장)
-    const MAX_DIRECT_FILE_MB = 20;      // 20MB 초과 초대용량 원본은 카카오톡 직접 전달 안내
+    const MAX_CART_ITEMS_PER_ORDER = 9;
+    const MAX_DIRECT_FILE_MB = 20;
     const BASE_SHIPPING_FEE = 3000;
-    const FREE_SHIPPING_MIN = 100000;
+    const FREE_SHIPPING_MIN = 50000;
     const BLEED_CM = 0.2;
 
     const SIZE_OPTIONS = [
@@ -1901,7 +1994,6 @@
       isGiftSelectionMode: false,
       maxGiftBasePrice: Infinity,
       cart: [],
-      consultMode: "paid_direct",
       imgObj: null,
       rawFileDataUrl: "",
       rawFileExt: "jpg",
@@ -1913,7 +2005,7 @@
       offsetX: 0,
       offsetY: 0,
       qualityLevel: "1단계_최상",
-      qualityLabel: "최상(초고화질)",
+      qualityLabel: "최상(추천화질)",
       qualityDetail: "",
       activeEditCode: "",
       kakaoCopyPayload: ""
@@ -1926,12 +2018,16 @@
       return Number(n || 0).toLocaleString("ko-KR") + "원";
     }
 
+    function sanitizeToken(str, fallback = "미입력") {
+      if (!str || !String(str).trim()) return fallback;
+      return String(str).trim().replace(/[\\/:*?"<>|_]/g, "-");
+    }
+
     function getItemUnitPrice(sizeObj, standName) {
       if (!sizeObj) return 0;
       return standName === "MDF스탠드" ? sizeObj.mdf : sizeObj.alu;
     }
 
-    // 현재 세트(직전 2개 구매 항목) 기준으로 증정품 MDF 스탠드 선택 가능 여부 계산
     function canSelectMdfForGift() {
       const setStartIdx = Math.floor(state.cart.length / 3) * 3;
       const pairItems = state.cart.slice(setStartIdx, setStartIdx + 2);
@@ -1941,7 +2037,6 @@
       return hasMdf || hasDiffSize;
     }
 
-    // 담은 순서 기준 3번째(idx 2), 6번째(idx 5), 9번째(idx 8) 항목을 무료 증정 처리
     function calculateCartSummary() {
       const freeIndices = [];
       if (ENABLE_2PLUS1_EVENT) {
@@ -1997,13 +2092,13 @@
         } else if (previewCount >= 3) {
           subEl.textContent = "🎉 2+1 이벤트 할인 적용 중 (배송비 별도)";
         } else {
-          subEl.textContent = "10만원 이상 무료배송 (기본 3,000원)";
+          subEl.textContent = "5만원 이상 무료배송 (기본 3,000원)";
         }
         amtEl.textContent = formatWon(previewTotal);
       } else if (cartCount > 0) {
         const freeCount = summary.items.filter((i) => i.isFree).length;
         labelEl.textContent = `현재 담은 상품 합계 (총 ${cartCount}개${freeCount > 0 ? `, 증정 ${freeCount}개` : ""})`;
-        subEl.textContent = summary.shippingFee === 0 ? "무료배송 혜택 적용" : `배송비 ${formatWon(summary.shippingFee)} 별도 (10만원↑ 무료)`;
+        subEl.textContent = summary.shippingFee === 0 ? "무료배송 혜택 적용" : `배송비 ${formatWon(summary.shippingFee)} 별도 (5만원↑ 무료)`;
         amtEl.textContent = formatWon(summary.productTotal);
       } else {
         labelEl.textContent = "예상 상품 금액 (규격 선택 전)";
@@ -2215,7 +2310,7 @@
           document.getElementById("paPhotoInput").value = "";
           const specText = `${state.selectedSize.label} / ${state.selectedStand}${state.isGiftSelectionMode ? " (2+1 무료증정)" : ""}`;
           state.kakaoCopyPayload =
-            `[피스아틀리에 대용량 원본 직접전달]\n` +
+            `✅ [피스아틀리에 대용량 원본 직접전달]\n` +
             `선택규격: ${specText}\n` +
             `파일용량: 약 ${sizeStr} (${file.name})\n` +
             `초고화질 대용량 원본 파일을 카카오톡 [파일] 전송으로 전달합니다.`;
@@ -2286,19 +2381,19 @@
 
       if (effectivePx >= s.bestPx && state.imgFileKB >= s.bestKB) {
         badge.className = "pa-qual-badge pa-qual-best";
-        badge.textContent = `1단계: 최상·초고화질 (${effectivePx}px)`;
+        badge.textContent = `1단계: 최상·추천 화질 (${effectivePx}px)`;
         state.qualityLevel = "1단계_최상";
-        state.qualityLabel = "최상(초고화질)";
+        state.qualityLabel = "최상(추천화질)";
       } else if (effectivePx >= s.goodPx && state.imgFileKB >= s.minKB) {
         badge.className = "pa-qual-badge pa-qual-good";
-        badge.textContent = `2단계: 좋음·고화질 권장 (${effectivePx}px)`;
+        badge.textContent = `2단계: 좋음·권장 화질 (${effectivePx}px)`;
         state.qualityLevel = "2단계_좋음";
-        state.qualityLabel = "좋음(고화질권장)";
+        state.qualityLabel = "좋음(권장화질)";
       } else if (effectivePx >= s.fairPx) {
         badge.className = "pa-qual-badge pa-qual-fair";
-        badge.textContent = `3단계: 보통·인쇄 가능 (${effectivePx}px)`;
+        badge.textContent = `3단계: 보통·인쇄 가능 화질 (${effectivePx}px)`;
         state.qualityLevel = "3단계_보통";
-        state.qualityLabel = "보통(인쇄가능)";
+        state.qualityLabel = "보통(인쇄가능화질)";
       } else {
         badge.className = "pa-qual-badge pa-qual-warn";
         badge.textContent = `4단계: 주의·저화질 흐림 예상 (${effectivePx}px)`;
@@ -2375,10 +2470,15 @@
       ctx.restore();
     }
 
-    function exportCroppedGuidePreview() {
+    function exportHighResPrintCrop() {
       const { wCm, hCm } = getActiveFrameCm();
-      const targetLong = 1000;
+      const { w: rw, h: rh } = getRotatedImgDims();
       const ratio = wCm / hCm;
+
+      const baseLongOrig = Math.max(rw, rh) / state.zoom;
+      const min300DpiLong = Math.round((Math.max(wCm, hCm) / 2.54) * 300);
+      const targetLong = Math.min(3600, Math.max(min300DpiLong, Math.round(baseLongOrig)));
+
       const outW = (ratio >= 1) ? targetLong : Math.round(targetLong * ratio);
       const outH = (ratio >= 1) ? Math.round(targetLong / ratio) : targetLong;
 
@@ -2390,10 +2490,11 @@
       outCanvas.height = outH;
       const ctx = outCanvas.getContext("2d");
 
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(0, 0, outW, outH);
 
-      const { w: rw, h: rh } = getRotatedImgDims();
       const baseScale = Math.max(outW / rw, outH / rh);
       const scale = baseScale * state.zoom;
 
@@ -2406,7 +2507,7 @@
       ctx.drawImage(state.imgObj, -rawW / 2, -rawH / 2, rawW, rawH);
       ctx.restore();
 
-      return outCanvas.toDataURL("image/jpeg", 0.88);
+      return outCanvas.toDataURL("image/png");
     }
 
     function renderStep4() {
@@ -2444,7 +2545,6 @@
         promoCard.style.display = "none";
       }
 
-      // 확정 시안 구도 최종 확인 가로 스와이프 갤러리 렌더링 (가로형·세로형·정사각 비율 자동 맞춤)
       previewStripEl.innerHTML = "";
       if (count > 0) {
         previewBoxEl.style.display = "block";
@@ -2478,7 +2578,7 @@
           slideEl.className = "pa-step4-preview-card";
           slideEl.innerHTML = `
             <div class="pa-step4-preview-img-wrap" style="width:${boxW}px; height:${boxH}px;">
-              <img src="${item.guideDataUrl}" alt="${idx + 1}번 시안 구도" />
+              <img src="${item.printCropDataUrl}" alt="${idx + 1}번 시안 구도" />
               <div class="pa-step4-preview-bleed" style="left:${insetX}px; right:${insetX}px; top:${insetY}px; bottom:${insetY}px;"></div>
             </div>
             <span class="pa-step4-preview-caption">${idx + 1}번 · ${item.sizeObj.label} (${item.orientLabel})${giftBadge}</span>
@@ -2500,7 +2600,7 @@
           : `<div class="pa-cart-price-tag ${item.isFree ? "free" : ""}">${item.isFree ? "0원 (2+1 무료증정)" : formatWon(item.finalPrice)}</div>`;
 
         card.innerHTML = `
-          <img src="${item.guideDataUrl}" alt="시안 ${idx + 1}" class="pa-cart-thumb" />
+          <img src="${item.printCropDataUrl}" alt="시안 ${idx + 1}" class="pa-cart-thumb" />
           <div class="pa-cart-info">
             <div class="pa-cart-title-row">
               <span class="pa-cart-name">${idx + 1}번. ${item.sizeObj.label} (${item.orientLabel})</span>
@@ -2634,8 +2734,8 @@
       unpaidNotice.style.display = state.isPaid ? "none" : "block";
       phoneLabel.textContent = state.isPaid ? "연락처 (필수) *" : "연락처 (상담 안내용, 선택)";
       subtitleEl.textContent = state.isPaid
-        ? "입력하신 내용과 편집된 시안이 피스아틀리에 제작팀으로 즉시 전송됩니다."
-        : "먼저 편집 시안을 접수하신 뒤, 네이버 스마트스토어에서 결제를 진행하실 수 있습니다.";
+        ? "입력하신 내용으로 보내주신 시안과 주문정보를 확인합니다."
+        : "결제는 네이버 스마트스토어에서 가능합니다. 접수 후 스토어 링크를 안내드리겠습니다";
 
       const freeCount = summary.items.filter((i) => i.isFree).length;
       const itemDescList = summary.items.map((it, idx) =>
@@ -2652,10 +2752,10 @@
         box.innerHTML = `
           <div class="pa-summary-row"><span>총 제작 수량</span><strong>총 ${summary.items.length}개${freeCount > 0 ? ` (2+1 증정 ${freeCount}개 포함)` : ""}</strong></div>
           <div class="pa-summary-row"><span>스마트스토어 예상 상품가</span><strong>${formatWon(summary.productTotal)}</strong></div>
-          <div class="pa-summary-row"><span>예상 배송비 (10만원 이상 무료)</span><strong>${summary.shippingFee === 0 ? "무료" : formatWon(summary.shippingFee)}</strong></div>
+          <div class="pa-summary-row"><span>예상 배송비 (5만원 이상 무료)</span><strong>${summary.shippingFee === 0 ? "무료" : formatWon(summary.shippingFee)}</strong></div>
           <div class="pa-summary-row total"><span>스토어 결제 예정 합계</span><span style="color:var(--pa-peach-deep);">${formatWon(summary.grandTotal)}</span></div>
           <div class="pa-store-discount-tip">
-            💡 네이버 스마트스토어 <b>알림받기 쿠폰, 복수구매 할인, N페이 적립</b> 등 스토어 혜택에 따라 실제 최종 결제 금액은 더 할인될 수 있습니다.
+            💡 네이버 스마트스토어 <b>알림받기 쿠폰, 복수구매 할인, N페이 적립</b> 등 스토어 혜택에 따라 실제 최종 결제 금액은 달라질 수 있습니다.
           </div>
           <div style="font-size:12px; color:var(--pa-brown-sub); margin-top:8px; line-height:1.5;">${itemDescList}</div>
         `;
@@ -2762,7 +2862,7 @@
           lastErr = err;
           const subEl = document.getElementById("paLoadingSub");
           if (subEl && attempt < maxRetries) {
-            subEl.textContent = `고용량 원본 데이터를 안전하게 이어서 전송 중입니다... (자동 재연결 ${attempt}/${maxRetries - 1})`;
+            subEl.textContent = `고용량 인쇄 데이터를 안전하게 이어서 전송 중입니다... (자동 재연결 ${attempt}/${maxRetries - 1})`;
           }
           await new Promise((r) => setTimeout(r, 2500 * attempt));
         }
@@ -2835,7 +2935,7 @@
         state.activeEditCode = generateEditCode();
       }
       const editCode = state.activeEditCode;
-      const orderMode = state.isPaid ? state.consultMode : "unpaid";
+      const orderMode = state.isPaid ? "paid_consult" : "unpaid";
 
       const nowIso = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
       const hasLowQual = summary.items.some((it) => it.qualityLevel === "4단계_주의");
@@ -2843,9 +2943,8 @@
 
       let storeOrderNo = "";
       if (state.isPaid) {
-        const modeTag = (state.consultMode === "paid_consult") ? "[시안상담]" : "[바로제작]";
         const rawNo = orderNoInput ? orderNoInput.value.trim() : "";
-        storeOrderNo = rawNo ? `${modeTag} ${rawNo}` : `${modeTag} 주문번호미입력`;
+        storeOrderNo = rawNo ? `[시안상담] ${rawNo}` : `[시안상담] 주문번호미입력`;
       } else {
         storeOrderNo = "[미결제] 스마트스토어결제예정";
       }
@@ -2866,6 +2965,8 @@
       }
 
       const totalItems = summary.items.length;
+      const safeCustomer = sanitizeToken(customerName, "미입력");
+      const safeOrderCode = sanitizeToken(editCode, "NO-CODE");
 
       try {
         for (let i = 0; i < totalItems; i++) {
@@ -2876,15 +2977,13 @@
           startSmoothProgress(
             rangeStart,
             rangeEnd,
-            `원본 및 인쇄 시안을 안전하게 전송 중입니다 (${i + 1} / ${totalItems}장)`,
-            `${item.sizeObj.label} (${item.orientLabel}) 원본 파일을 전송하고 있습니다...`
+            `고화질 인쇄용 시안을 안전하게 전송 중입니다 (${i + 1} / ${totalItems}장)`,
+            `${item.sizeObj.label} (${item.orientLabel}) 인쇄 파일을 전송하고 있습니다...`
           );
 
-          const prefixTag = item.isFree ? "[2+1증정_0원]_" : "";
-          const ext = item.rawFileExt || "jpg";
-
-          const originalFileName = `${prefixTag}${i + 1}번_원본_${item.sizeObj.id}_${item.orientLabel}_${item.stand}.${ext}`;
-          const guideFileName = `${prefixTag}${i + 1}번_구도시안_${item.sizeObj.id}_${item.orientLabel}_${item.stand}_[${item.qualityDetail}].jpg`;
+          const sizeToken = sanitizeToken(item.sizeObj.id, "12x8");
+          const standToken = sanitizeToken(item.stand + (item.isFree ? "(증정)" : ""), "알루미늄스탠드");
+          const printFileName = `${safeCustomer}_${safeOrderCode}_메탈액자_${sizeToken}_${standToken}_1-1_${i + 1}-${totalItems}.png`;
 
           const payload = {
             botCheck: "",
@@ -2902,10 +3001,10 @@
             totalQty: totalItems,
             totalPrice: state.isPaid ? 0 : summary.grandTotal,
             isFirstItem: (i === 0),
-            fileName: originalFileName,
-            imageBase64: item.rawFileDataUrl,
-            guideFileName: guideFileName,
-            guideImageBase64: item.guideDataUrl,
+            fileName: printFileName,
+            imageBase64: item.printCropDataUrl,
+            guideFileName: "",
+            guideImageBase64: "",
             cropMeta: item.cropMeta
           };
 
@@ -2928,7 +3027,7 @@
         const unpaidArea = document.getElementById("paUnpaidCompleteArea");
 
         if (state.isPaid) {
-          descEl.innerHTML = `총 <b>${totalItems}장</b>의 원본 파일과 인쇄 시안이 제작팀에 정상 접수되었습니다.`;
+          descEl.style.display = "none";
           paidArea.style.display = "block";
           unpaidArea.style.display = "none";
 
@@ -2937,34 +3036,46 @@
           ).join(", ");
 
           state.kakaoCopyPayload =
-            `[피스아틀리에 제작접수완료]\n` +
+            `✅ [피스아틀리에 제작접수완료]\n` +
             `접수코드: ${editCode}\n` +
             `주문자: ${customerName}\n` +
             `선택상품: ${itemLines}\n` +
-            `주문 및 사진편집, 전송을 완료하였습니다. ✅`;
+            `주문 및 사진편집, 전송을 완료하였습니다.`;
+
+          document.getElementById("paPaidClipText").textContent = state.kakaoCopyPayload;
+          document.getElementById("paPaidCopyBadge").textContent = "✓ 접수코드가 클립보드에 복사되었습니다.";
+          copyTextSafely(state.kakaoCopyPayload);
 
         } else {
+          descEl.style.display = "block";
           descEl.innerHTML = `총 <b>${totalItems}장</b>의 시안이 임시 접수되었습니다.<br/>아래 옵션대로 <b>네이버 스마트스토어</b>에서 결제를 진행해 주세요!`;
           paidArea.style.display = "none";
           unpaidArea.style.display = "block";
 
-          const receiptLines = summary.items.map((it, idx) => {
-            if (it.isFree) {
-              return `• ${idx + 1}번: ${it.sizeObj.label} / ${it.stand} (🎁 2+1 무료증정 - 스토어 결제 제외)`;
-            }
-            return `• ${idx + 1}번: ${it.sizeObj.label} / ${it.stand} (1개)`;
-          });
-          document.getElementById("paStoreOrderSummaryText").textContent = receiptLines.join("\n");
+          // 유료 결제 대상 상품만 간결히 정리 (무료 증정 항목 제외)
+          const paidItems = summary.items.filter((it) => !it.isFree);
+          const freeItems = summary.items.filter((it) => it.isFree);
 
-          const itemShortLines = summary.items.map((it, idx) =>
-            `${idx + 1}번: ${it.sizeObj.label} / ${it.stand}${it.isFree ? " (2+1증정)" : ""}`
-          ).join(", ");
+          const simplePaidLines = paidItems.map((it) => `• ${it.sizeObj.label} / ${it.stand} : 1개`);
+
+          // 무료증정 또는 2+1 혜택이 포함된 경우에만 표시
+          const giftLine = freeItems.length > 0
+            ? `\n🎁 무료증정 : ${freeItems.length}개 (2+1 이벤트 혜택 포함 총 ${totalItems}장 제작)`
+            : "";
+
+          const shippingTag = summary.shippingFee === 0 ? "무료배송" : "배송비포함";
+
+          document.getElementById("paStoreOrderSummaryText").textContent =
+            `${simplePaidLines.join("\n")}${giftLine}\n\n` +
+            `스토어 예상 결제액 : ${formatWon(summary.grandTotal)} (${shippingTag})\n` +
+            `접수코드 : ${editCode}`;
 
           state.kakaoCopyPayload =
-            `[피스아틀리에 상담요청]\n` +
-            `접수코드: ${editCode}\n` +
-            `주문자: ${customerName}\n` +
-            `선택상품: ${itemShortLines}\n` +
+            `✅ [피스아틀리에 상담요청]\n` +
+            `${simplePaidLines.join("\n")}${giftLine}\n\n` +
+            `스토어 예상 결제액 : ${formatWon(summary.grandTotal)} (${shippingTag})\n` +
+            `접수코드 : ${editCode}\n` +
+            `주문자 : ${customerName}${phone ? ` (${phone})` : ""}\n` +
             `상담요청 합니다.`;
         }
 
@@ -3216,7 +3327,7 @@
           if (!proceed) return;
         }
 
-        const guideDataUrl = exportCroppedGuidePreview();
+        const printCropDataUrl = exportHighResPrintCrop();
         const { wCm, hCm } = getActiveFrameCm();
         const orientLabel = (wCm === hCm) ? "정사각" : (wCm > hCm ? "가로형" : "세로형");
         const previewCanvas = document.getElementById("paEditorCanvas");
@@ -3233,7 +3344,7 @@
           rawFileDataUrl: state.rawFileDataUrl,
           rawFileExt: state.rawFileExt,
           imgFileKB: state.imgFileKB,
-          guideDataUrl: guideDataUrl,
+          printCropDataUrl: printCropDataUrl,
           cropMeta: {
             wCm: wCm,
             hCm: hCm,
@@ -3256,24 +3367,18 @@
         goToStep(4);
       });
 
-      document.querySelectorAll("#paConsultGrid .pa-radio-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          document.querySelectorAll("#paConsultGrid .pa-radio-card").forEach((c) => c.classList.remove("selected"));
-          card.classList.add("selected");
-          state.consultMode = card.dataset.consult;
-        });
-      });
-
       document.getElementById("paSubmitOrderBtn").addEventListener("click", submitAllToGoogle);
 
-      document.getElementById("paPaidFinishBtn").addEventListener("click", () => {
-        alert("감사합니다! 시안 접수가 안전하게 완료되었습니다.\n영업일 기준 1일 이내 제작 시작 알림톡을 받지 못하시면 카카오톡 채널로 연락해 주세요.");
+      document.getElementById("paPaidRecopyBtn").addEventListener("click", () => {
+        copyTextSafely(state.kakaoCopyPayload);
+        const badge = document.getElementById("paPaidCopyBadge");
+        badge.textContent = "✓ 클립보드에 다시 복사되었습니다!";
+      });
+
+      document.getElementById("paPaidCloseBtn").addEventListener("click", () => {
         window.location.href = HUB_URL;
       });
 
-      document.getElementById("paPaidKakaoBtn").addEventListener("click", () => {
-        openKakaoCopyModal(state.kakaoCopyPayload);
-      });
       document.getElementById("paUnpaidKakaoBtn").addEventListener("click", () => {
         openKakaoCopyModal(state.kakaoCopyPayload);
       });
