@@ -40,121 +40,121 @@
       min-height: 100vh;
     }
 
-   /* =========================================================
-   임편(pa_) 초슬림 3요소 공통 헤더 (홈 · 중앙 로고 · N 스토어/스마트스토어)
-   ========================================================= */
-.pa-header {
-  position: sticky;
-  top: 0;
-  z-index: 900;
-  width: 100%;
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--pa-sand);
-}
+    /* =========================================================
+       임편(pa_) 초슬림 3요소 공통 헤더 (홈 · 중앙 로고 · N 스토어/스마트스토어)
+       ========================================================= */
+    .pa-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--pa-sand);
+    }
 
-.pa-header-inner {
-  max-width: 640px;
-  height: 58px;
-  margin: 0 auto;
-  padding: 0 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-}
+    .pa-header-inner {
+      max-width: 640px;
+      height: 58px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
 
-.pa-header-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 78px;
-  height: 34px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: all 0.16s ease;
-  position: relative;
-  z-index: 2;
-}
+    .pa-header-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 78px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      position: relative;
+      z-index: 2;
+    }
 
-.pa-header-home-btn {
-  background-color: var(--pa-ivory);
-  border: 1px solid var(--pa-sand);
-  color: var(--pa-brown);
-}
-.pa-header-home-btn:hover,
-.pa-header-home-btn:active {
-  background-color: var(--pa-ivory-hover);
-  border-color: var(--pa-peach);
-  color: var(--pa-peach-deep);
-}
+    .pa-header-home-btn {
+      background-color: var(--pa-ivory);
+      border: 1px solid var(--pa-sand);
+      color: var(--pa-brown);
+    }
+    .pa-header-home-btn:hover,
+    .pa-header-home-btn:active {
+      background-color: var(--pa-ivory-hover);
+      border-color: var(--pa-peach);
+      color: var(--pa-peach-deep);
+    }
 
-.pa-header-store-btn {
-  background-color: #F2FBF5;
-  border: 1px solid #C8EAD3;
-  color: #157A3D;
-}
-.pa-header-store-btn:hover,
-.pa-header-store-btn:active {
-  background-color: #03C75A;
-  border-color: #03C75A;
-  color: #FFFFFF;
-}
+    .pa-header-store-btn {
+      background-color: #F2FBF5;
+      border: 1px solid #C8EAD3;
+      color: #157A3D;
+    }
+    .pa-header-store-btn:hover,
+    .pa-header-store-btn:active {
+      background-color: #03C75A;
+      border-color: #03C75A;
+      color: #FFFFFF;
+    }
 
-.pa-store-badge-n {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  background-color: #03C75A;
-  color: #FFFFFF;
-  font-size: 9.5px;
-  font-weight: 900;
-  line-height: 1;
-  flex-shrink: 0;
-}
-.pa-header-store-btn:hover .pa-store-badge-n {
-  background-color: #FFFFFF;
-  color: #03C75A;
-}
+    .pa-store-badge-n {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      background-color: #03C75A;
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .pa-header-store-btn:hover .pa-store-badge-n {
+      background-color: #FFFFFF;
+      color: #03C75A;
+    }
 
-.pa-store-label-pc { display: none; }
-.pa-store-label-mo { display: inline; }
+    .pa-store-label-pc { display: none; }
+    .pa-store-label-mo { display: inline; }
 
-.pa-logo-link {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  z-index: 1;
-}
+    .pa-logo-link {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      z-index: 1;
+    }
 
-.pa-logo-img {
-  height: 30px;
-  width: auto;
-  max-width: 142px;
-  object-fit: contain;
-  display: block;
-}
+    .pa-logo-img {
+      height: 30px;
+      width: auto;
+      max-width: 142px;
+      object-fit: contain;
+      display: block;
+    }
 
-@media (min-width: 768px) {
-  .pa-header-inner { height: 74px; max-width: 660px; padding: 0 24px; }
-  .pa-header-pill-btn { min-width: 118px; height: 40px; padding: 0 15px; font-size: 13.5px; gap: 6px; }
-  .pa-store-badge-n { width: 16px; height: 16px; font-size: 10px; }
-  .pa-store-label-pc { display: inline; }
-  .pa-store-label-mo { display: none; }
-  .pa-logo-img { height: 42px; max-width: 230px; }
-}
+    @media (min-width: 768px) {
+      .pa-header-inner { height: 74px; max-width: 660px; padding: 0 24px; }
+      .pa-header-pill-btn { min-width: 118px; height: 40px; padding: 0 15px; font-size: 13.5px; gap: 6px; }
+      .pa-store-badge-n { width: 16px; height: 16px; font-size: 10px; }
+      .pa-store-label-pc { display: inline; }
+      .pa-store-label-mo { display: none; }
+      .pa-logo-img { height: 42px; max-width: 230px; }
+    }
 
     /* =========================================================
        편집기 메인 카드 & 단계별 UI
@@ -749,16 +749,25 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 8px;
       font-size: 11.5px;
     }
 
-    .pa-qual-badge { padding: 4px 10px; border-radius: 999px; font-weight: 800; }
-    .pa-qual-best { background-color: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
-    .pa-qual-good { background-color: #EAFBF1; color: #065F46; border: 1px solid #BCEAD0; }
-    .pa-qual-fair { background-color: #FFF8D6; color: #78350F; border: 1px solid #F2DF7E; }
-    .pa-qual-warn { background-color: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    /* 고정 카카오톡 접수 안내 배지 (기존 화질 단계 배지 대체) */
+    .pa-kakao-info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFFDF0 0%, #FFF6C8 100%);
+      border: 1.5px solid #EAD26B;
+      color: #4A3500;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
 
     .pa-canvas-stage {
       width: 100%;
@@ -835,6 +844,61 @@
       text-align: center;
       font-size: 12px;
       color: var(--pa-brown-sub);
+    }
+
+    /* =========================================================
+       저화질 / 과다확대 안내 모달 (시안 확정 시 조건부 노출)
+       ========================================================= */
+    .pa-qual-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 43, 31, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 99995;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .pa-qual-modal.open { display: flex; }
+
+    .pa-qual-modal-box {
+      width: 100%;
+      max-width: 400px;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--pa-sand);
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(61, 43, 31, 0.28);
+    }
+    .pa-qual-modal-icon {
+      font-size: 36px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .pa-qual-modal-title {
+      margin: 0 0 10px;
+      font-size: 17.5px;
+      font-weight: 900;
+      color: var(--pa-brown);
+    }
+    .pa-qual-modal-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--pa-brown-sub);
+    }
+    .pa-qual-modal-highlight {
+      background: linear-gradient(135deg, #FFF3EE 0%, #FCECE8 100%);
+      border: 1.5px solid var(--pa-peach-deep);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #B43E2C;
+      line-height: 1.45;
     }
 
     /* =========================================================
@@ -1229,7 +1293,6 @@
        ========================================================= */
     .pa-complete-box { text-align: center; padding: 4px 2px; }
 
-    /* 접수코드 미리보기 박스 (최상단 배치) */
     .pa-km-clip-box {
       background-color: var(--pa-ivory);
       border: 1.5px dashed var(--pa-peach-deep);
@@ -1244,7 +1307,6 @@
       margin-bottom: 14px;
     }
 
-    /* 클립보드 복사 완료 알약 배지 (박스 아래 배치 + 충분한 여백) */
     .pa-km-badge {
       display: inline-block;
       background-color: #DCFCE7;
@@ -1257,7 +1319,6 @@
       margin: 0 0 10px;
     }
 
-    /* 가벼운 텍스트 링크형 재복사 버튼 */
     .pa-recopy-link-btn {
       display: inline-flex;
       align-items: center;
@@ -1275,7 +1336,6 @@
     }
     .pa-recopy-link-btn:hover { color: var(--pa-brown); }
 
-    /* 버튼 터치 유도 손가락 아이콘 애니메이션 */
     @keyframes paTapHint {
       0%, 100% { transform: translateY(0) scale(1); }
       45% { transform: translateY(-2px) scale(1.14); }
@@ -1288,7 +1348,6 @@
       animation: paTapHint 1.4s ease-in-out infinite;
     }
 
-    /* 단일 통합 유의사항 & 붙여넣기 안내 카드 */
     .pa-done-unified-card {
       background-color: #FFFDF8;
       border: 1.5px solid var(--pa-sand-strong);
@@ -1316,7 +1375,6 @@
       gap: 5px;
     }
 
-    /* 창 너비와 관계없이 항상 노출되는 QR 코드 안내 카드 (1.5배 확대) */
     .pa-done-pc-qr-card {
       display: flex;
       align-items: center;
@@ -1386,7 +1444,6 @@
       box-shadow: 0 4px 0 #029E47, 0 8px 18px rgba(3, 199, 90, 0.25);
     }
 
-    /* 미결제 고객 하단 상담 유도 카드 (타이틀 크기 확대 & 배지 포인트) */
     .pa-kakao-action-card {
       background: linear-gradient(135deg, #FFFDF2 0%, #FFF9DF 100%);
       border: 1.5px solid #EED468;
@@ -1458,7 +1515,6 @@
       border-radius: 999px;
     }
 
-    /* 카카오톡 복사 & PC/모바일 안내 팝업 모달 (대용량 원본 및 미결제 상담용) */
     .pa-kakao-modal {
       display: none;
       position: fixed;
@@ -1700,7 +1756,7 @@
           </div>
 
           <div class="pa-ed-status-row">
-            <span id="paQualityBadge" class="pa-qual-badge pa-qual-best">1단계: 고화질 추정</span>
+            <span class="pa-kakao-info-pill">💬 사진 접수 후 접수코드나 성함, 연락처를 피스아틀리에 카카오톡 채널 채팅창에 올려주세요.</span>
             <span style="color:var(--pa-brown-sub);">노란 점선(약 2mm) 기준 정면 노출</span>
           </div>
 
@@ -1810,7 +1866,7 @@
           <h2 class="pa-page-title">시안 접수가 완료되었습니다!</h2>
           <p class="pa-page-desc" id="paCompleteDesc" style="margin-bottom:12px; display:none;"></p>
 
-          <!-- 결제 완료 고객: 접수코드 박스 → 복사 배지 → 재복사 → 카톡 전송 버튼 → 통합 유의사항 → 상시 QR -->
+          <!-- 결제 완료 고객 -->
           <div id="paPaidCompleteArea" style="display:none;">
             <div class="pa-km-clip-box" id="paPaidClipText"></div>
 
@@ -1852,7 +1908,7 @@
             </div>
           </div>
 
-          <!-- 미결제 고객: 스마트스토어 안내 & 상담 강조 화면 -->
+          <!-- 미결제 고객 -->
           <div id="paUnpaidCompleteArea" style="display:none;">
             <div class="pa-order-receipt-card">
               <div class="pa-order-receipt-title">📋 스마트스토어에서 이렇게 주문해 주세요</div>
@@ -1902,6 +1958,23 @@
     </div>
   </main>
 
+  <!-- 저화질 / 과다확대 확인 모달 (시안 확정하기 클릭 시 조건부 1회 노출 · 단일 [확인] 버튼) -->
+  <div class="pa-qual-modal" id="paQualWarnModal" role="alertdialog" aria-modal="true" aria-labelledby="paQualModalTitle">
+    <div class="pa-qual-modal-box">
+      <div class="pa-qual-modal-icon" aria-hidden="true">💬</div>
+      <h3 class="pa-qual-modal-title" id="paQualModalTitle">사진 품질 확인 안내</h3>
+      <p class="pa-qual-modal-desc">
+        사진의 품질 확인이 필요합니다.<br />
+        접수 후, 카카오톡 채널 채팅창에 문의해 주시면<br />
+        영업시간내 담당자가 확인해 드리겠습니다.
+      </p>
+      <div class="pa-qual-modal-highlight">
+        다시 편집하지 마세요,<br />저희가 도움드리겠습니다!
+      </div>
+      <button type="button" class="pa-cta-btn" id="paQualModalConfirmBtn">확인</button>
+    </div>
+  </div>
+
   <!-- 전송 중 실시간 로딩 오버레이 -->
   <div class="pa-loading-overlay" id="paLoadingOverlay" role="alertdialog" aria-modal="true" aria-labelledby="paLoadingTitle">
     <div class="pa-loading-box">
@@ -1926,7 +1999,7 @@
     </div>
   </div>
 
-  <!-- 카카오톡 복사 내용 확인 & 모바일/PC 접속 안내 팝업 모달 (대용량 원본 및 미결제 상담용) -->
+  <!-- 카카오톡 복사 내용 확인 & 모바일/PC 접속 안내 팝업 모달 -->
   <div class="pa-kakao-modal" id="paKakaoModal" role="dialog" aria-modal="true" aria-labelledby="paKmTitle">
     <div class="pa-kakao-modal-box">
       <span class="pa-km-badge" id="paKmCopyBadge">✓ 클립보드 자동 복사 완료</span>
@@ -1974,16 +2047,18 @@
     const FREE_SHIPPING_MIN = 50000;
     const BLEED_CM = 0.2;
 
+    // 12x8 고화질 기준: 원본 짧은변 2600px 이상 AND 원본 용량 2.5MB(2560KB) 이상
+    // 저화질 모달 기준: 원본 짧은변 1400px 미만 (나머지 사이즈는 기존 표 비례)
     const SIZE_OPTIONS = [
-      { id: "12x8",      label: "12 × 8 cm",      w: 12,   h: 8,    alu: 7900,  mdf: 8900,  comingSoon: false, storeGroup: "AB", bestPx: 3000, goodPx: 2500, fairPx: 2000, warnPx: 1400 },
-      { id: "11x11",     label: "11 × 11 cm",     w: 11,   h: 11,   alu: 9900,  mdf: 11400, comingSoon: false, storeGroup: "AB", bestPx: 3500, goodPx: 2900, fairPx: 2300, warnPx: 1600 },
-      { id: "15x10",     label: "15 × 10 cm",     w: 15,   h: 10,   alu: 11900, mdf: 13400, comingSoon: false, storeGroup: "AB", bestPx: 3300, goodPx: 2800, fairPx: 2200, warnPx: 1500 },
-      { id: "17.8x12.7", label: "17.8 × 12.7 cm", w: 17.8, h: 12.7, alu: 14900, mdf: 16400, comingSoon: false, storeGroup: "AB", bestPx: 3800, goodPx: 3200, fairPx: 2500, warnPx: 1800 },
-      { id: "16x16",     label: "16 × 16 cm",     w: 16,   h: 16,   alu: 16400, mdf: 17800, comingSoon: false, storeGroup: "AB", bestPx: 4300, goodPx: 3600, fairPx: 2900, warnPx: 2000 },
-      { id: "20.3x15.2", label: "20.3 × 15.2 cm", w: 20.3, h: 15.2, alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "B",  bestPx: 4200, goodPx: 3500, fairPx: 2800, warnPx: 1950 },
-      { id: "20x20",     label: "20 × 20 cm",     w: 20,   h: 20,   alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 5000, goodPx: 4200, fairPx: 3300, warnPx: 2300 },
-      { id: "27x20.3",   label: "27 × 20.3 cm",   w: 27,   h: 20.3, alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 5100, goodPx: 4200, fairPx: 3400, warnPx: 2400 },
-      { id: "29.7x21",   label: "29.7 × 21 cm",   w: 29.7, h: 21,   alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 5200, goodPx: 4300, fairPx: 3500, warnPx: 2400 }
+      { id: "12x8",      label: "12 × 8 cm",      w: 12,   h: 8,    alu: 7900,  mdf: 8900,  comingSoon: false, storeGroup: "AB", highPx: 2600, highKB: 2560, warnPx: 1400 },
+      { id: "11x11",     label: "11 × 11 cm",     w: 11,   h: 11,   alu: 9900,  mdf: 11400, comingSoon: false, storeGroup: "AB", highPx: 3050, highKB: 2970, warnPx: 1600 },
+      { id: "15x10",     label: "15 × 10 cm",     w: 15,   h: 10,   alu: 11900, mdf: 13400, comingSoon: false, storeGroup: "AB", highPx: 2850, highKB: 2870, warnPx: 1500 },
+      { id: "17.8x12.7", label: "17.8 × 12.7 cm", w: 17.8, h: 12.7, alu: 14900, mdf: 16400, comingSoon: false, storeGroup: "AB", highPx: 3300, highKB: 3280, warnPx: 1800 },
+      { id: "16x16",     label: "16 × 16 cm",     w: 16,   h: 16,   alu: 16400, mdf: 17800, comingSoon: false, storeGroup: "AB", highPx: 3750, highKB: 3690, warnPx: 2000 },
+      { id: "20.3x15.2", label: "20.3 × 15.2 cm", w: 20.3, h: 15.2, alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "B",  highPx: 3650, highKB: 3580, warnPx: 1950 },
+      { id: "20x20",     label: "20 × 20 cm",     w: 20,   h: 20,   alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  highPx: 4350, highKB: 4300, warnPx: 2300 },
+      { id: "27x20.3",   label: "27 × 20.3 cm",   w: 27,   h: 20.3, alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  highPx: 4400, highKB: 4400, warnPx: 2400 },
+      { id: "29.7x21",   label: "29.7 × 21 cm",   w: 29.7, h: 21,   alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  highPx: 4500, highKB: 4400, warnPx: 2400 }
     ];
 
     const state = {
@@ -2004,10 +2079,8 @@
       zoom: 1,
       offsetX: 0,
       offsetY: 0,
-      qualityLevel: "1단계_고화질추정",
-      qualityLabel: "고화질 추정",
-      qualityToken: "1단계-고화질추정",
-      qualityDetail: "",
+      isHighQuality: false,
+      needsQualityCheck: false,
       activeEditCode: "",
       kakaoCopyPayload: ""
     };
@@ -2373,54 +2446,39 @@
       document.getElementById("paZoomValText").textContent = Math.round(clamped * 100) + "%";
     }
 
-    function evaluateImageQuality() {
+    // 내부 품질 판정 (고객 화면에는 노출하지 않고 고화질 파일명 태깅 & 확정 시 모달 조건에만 사용)
+    function evaluateImageQualityInternal() {
+      if (!state.imgObj || !state.selectedSize) {
+        state.isHighQuality = false;
+        state.needsQualityCheck = false;
+        return;
+      }
+
       const s = state.selectedSize;
       const { w: rw, h: rh } = getRotatedImgDims();
+      const origShortPx = Math.min(rw, rh);
+
+      // 1) 고화질 판정: 처음 올린 원본 짧은변 px & 원본 용량 KB 동시 충족
+      state.isHighQuality = (origShortPx >= s.highPx && state.imgFileKB >= s.highKB);
+
+      // 2) 시안 확정 시 확인 모달 발동 조건:
+      //    ① 처음 올린 원본 짧은변이 4단계 미만(warnPx 미만) OR
+      //    ② 편집(크롭·확대) 후 남는 짧은변이 원본 대비 70% 이하
       const { wCm, hCm } = getActiveFrameCm();
       const frameRatio = wCm / hCm;
       const imgRatio = rw / rh;
-
-      // 실제 액자 비율에 맞춰 크롭(Cover) 후 남는 원본 픽셀 계산
       let croppedW = rw;
       let croppedH = rh;
       if (imgRatio > frameRatio) {
-        // 이미지가 액자보다 가로로 더 넓음 -> 좌우가 잘림
         croppedW = rh * frameRatio;
       } else {
-        // 이미지가 액자보다 세로로 더 길음 -> 상하가 잘림
         croppedH = rw / frameRatio;
       }
+      const effectiveShortPx = Math.min(croppedW, croppedH) / state.zoom;
+      const isOverCropped = (effectiveShortPx <= origShortPx * 0.70);
+      const isLowOrig = (origShortPx < s.warnPx);
 
-      // 확대(Zoom)까지 반영한 실제 인쇄 영역의 짧은 변 픽셀
-      const effectiveShortPx = Math.round(Math.min(croppedW, croppedH) / state.zoom);
-      const badge = document.getElementById("paQualityBadge");
-
-      if (effectiveShortPx >= s.bestPx) {
-        badge.className = "pa-qual-badge pa-qual-best";
-        badge.textContent = `1단계: 고화질 추정 (짧은변 ${effectiveShortPx}px)`;
-        state.qualityLevel = "1단계_고화질추정";
-        state.qualityLabel = "고화질 추정";
-        state.qualityToken = "1단계-고화질추정";
-      } else if (effectiveShortPx >= s.goodPx) {
-        badge.className = "pa-qual-badge pa-qual-good";
-        badge.textContent = `2단계: 보통 인쇄 적합 추정 (짧은변 ${effectiveShortPx}px)`;
-        state.qualityLevel = "2단계_보통인쇄적합추정";
-        state.qualityLabel = "보통 인쇄 적합 추정";
-        state.qualityToken = "2단계-보통인쇄적합추정";
-      } else if (effectiveShortPx >= s.warnPx) {
-        badge.className = "pa-qual-badge pa-qual-fair";
-        badge.textContent = `3단계: 주의, 다소 흐릴 수 있음 (짧은변 ${effectiveShortPx}px)`;
-        state.qualityLevel = "3단계_주의";
-        state.qualityLabel = "주의, 다소 흐릴 수 있음";
-        state.qualityToken = "3단계-주의다소흐릴수있음";
-      } else {
-        badge.className = "pa-qual-badge pa-qual-warn";
-        badge.textContent = `4단계: 저화질 재업로드 혹은 상담필요 (짧은변 ${effectiveShortPx}px)`;
-        state.qualityLevel = "4단계_주의";
-        state.qualityLabel = "저화질 재업로드 혹은 상담필요";
-        state.qualityToken = "4단계-저화질재업로드상담필요";
-      }
-      state.qualityDetail = `${state.qualityToken}_${effectiveShortPx}px_${state.imgFileKB}KB`;
+      state.needsQualityCheck = isLowOrig || isOverCropped;
     }
 
     function setupFixedFrameAndDraw() {
@@ -2455,7 +2513,7 @@
       bleed.style.top = insetY + "px";
       bleed.style.bottom = insetY + "px";
 
-      evaluateImageQuality();
+      evaluateImageQualityInternal();
       drawPhotoInFrame();
     }
 
@@ -2528,6 +2586,47 @@
       ctx.restore();
 
       return outCanvas.toDataURL("image/png");
+    }
+
+    // 현재 편집 중인 시안을 장바구니에 확정 저장하고 4단계로 이동
+    function finalizeCurrentCropAndGoStep4() {
+      const printCropDataUrl = exportHighResPrintCrop();
+      const { wCm, hCm } = getActiveFrameCm();
+      const orientLabel = (wCm === hCm) ? "정사각" : (wCm > hCm ? "가로형" : "세로형");
+      const previewCanvas = document.getElementById("paEditorCanvas");
+      const isThirdGiftSlot = ((state.cart.length + 1) % 3 === 0);
+
+      state.cart.push({
+        sizeObj: state.selectedSize,
+        stand: state.selectedStand,
+        orientLabel: orientLabel,
+        isGiftItem: state.isGiftSelectionMode || isThirdGiftSlot,
+        isHighQuality: state.isHighQuality,
+        needsQualityCheck: state.needsQualityCheck,
+        rawFileDataUrl: state.rawFileDataUrl,
+        rawFileExt: state.rawFileExt,
+        imgFileKB: state.imgFileKB,
+        printCropDataUrl: printCropDataUrl,
+        cropMeta: {
+          wCm: wCm,
+          hCm: hCm,
+          orient: state.orient,
+          imgRot: state.imgRot,
+          zoom: state.zoom,
+          offsetX: state.offsetX,
+          offsetY: state.offsetY,
+          canvasW: previewCanvas ? previewCanvas.width : 1,
+          canvasH: previewCanvas ? previewCanvas.height : 1,
+          origW: state.imgObj ? state.imgObj.width : 1,
+          origH: state.imgObj ? state.imgObj.height : 1
+        }
+      });
+
+      state.isGiftSelectionMode = false;
+      state.imgObj = null;
+      state.rawFileDataUrl = "";
+      document.getElementById("paPhotoInput").value = "";
+      goToStep(4);
     }
 
     function renderStep4() {
@@ -2614,7 +2713,6 @@
         const card = document.createElement("div");
         card.className = "pa-cart-item" + (item.isFree ? " is-free" : "");
 
-        const standLabel = ` · ${item.stand}`;
         const priceRow = state.isPaid
           ? (item.isFree ? `<div class="pa-cart-price-tag free">🎁 2+1 이벤트 무료증정</div>` : "")
           : `<div class="pa-cart-price-tag ${item.isFree ? "free" : ""}">${item.isFree ? "0원 (2+1 무료증정)" : formatWon(item.finalPrice)}</div>`;
@@ -2626,7 +2724,7 @@
               <span class="pa-cart-name">${idx + 1}번. ${item.sizeObj.label} (${item.orientLabel})</span>
               ${item.isFree ? '<span class="pa-free-badge">2+1 증정 0원</span>' : ""}
             </div>
-            <div class="pa-cart-meta">${item.qualityLabel}${standLabel}</div>
+            <div class="pa-cart-meta">${item.stand}</div>
             ${priceRow}
           </div>
           <button type="button" class="pa-mini-btn" data-del="${idx}">삭제</button>
@@ -2759,7 +2857,7 @@
 
       const freeCount = summary.items.filter((i) => i.isFree).length;
       const itemDescList = summary.items.map((it, idx) =>
-        `${idx + 1}번 ${it.sizeObj.label}(${it.orientLabel}) · ${it.stand} · ${it.qualityLabel}${it.isFree ? " [2+1 증정 0원]" : ""}`
+        `${idx + 1}번 ${it.sizeObj.label}(${it.orientLabel}) · ${it.stand}${it.isFree ? " [2+1 증정 0원]" : ""}`
       ).join("<br/>");
 
       if (state.isPaid) {
@@ -2958,8 +3056,8 @@
       const orderMode = state.isPaid ? "paid_consult" : "unpaid";
 
       const nowIso = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
-      const hasLowQual = summary.items.some((it) => it.qualityLevel === "4단계_주의");
-      const consentRecord = `[3중동의:${nowIso}] 파기동의(Y)/오차·색감·화질확인(Y${hasLowQual ? "_저화질감수포함" : ""})/환불불가(Y)`;
+      const hasQualityCheck = summary.items.some((it) => it.needsQualityCheck);
+      const consentRecord = `[3중동의:${nowIso}] 파기동의(Y)/오차·색감·화질확인(Y${hasQualityCheck ? "_품질확인요청" : ""})/환불불가(Y)`;
 
       let storeOrderNo = "";
       if (state.isPaid) {
@@ -2993,20 +3091,23 @@
           const item = summary.items[i];
           const rangeStart = Math.round((i / totalItems) * 85) + 8;
           const rangeEnd = Math.round(((i + 1) / totalItems) * 88) + 6;
-
-          startSmoothProgress(
-            rangeStart,
-            rangeEnd,
-            `고화질 인쇄용 시안을 안전하게 전송 중입니다 (${i + 1} / ${totalItems}장)`,
-            `${item.sizeObj.label} (${item.orientLabel}) 인쇄 파일을 전송하고 있습니다...`
-          );
+          const rangeMid = Math.round((rangeStart + rangeEnd) / 2);
 
           const sizeToken = sanitizeToken(item.sizeObj.id, "12x8");
           const standToken = sanitizeToken(item.stand + (item.isFree ? "(증정)" : ""), "알루미늄스탠드");
-          const qualityToken = sanitizeToken(item.qualityToken || "1단계-고화질추정", "1단계-고화질추정");
-          const printFileName = `${safeCustomer}_${safeOrderCode}_메탈액자_${sizeToken}_${standToken}_1-1_${i + 1}-${totalItems}_${qualityToken}.png`;
+          const qualSuffix = item.isHighQuality ? "_고화질" : "";
+          const baseFileStem = `${safeCustomer}_${safeOrderCode}_메탈액자_${sizeToken}_${standToken}_1-1_${i + 1}-${totalItems}${qualSuffix}`;
 
-          const payload = {
+          // 1) 크롭본(인쇄용) 전송
+          startSmoothProgress(
+            rangeStart,
+            rangeMid,
+            `고화질 인쇄용 시안을 전송 중입니다 (${i + 1} / ${totalItems}장)`,
+            `${item.sizeObj.label} (${item.orientLabel}) 인쇄용 파일을 전송하고 있습니다...`
+          );
+
+          const printFileName = `${baseFileStem}.png`;
+          const cropPayload = {
             botCheck: "",
             orderMode: orderMode,
             editCode: editCode,
@@ -3028,8 +3129,43 @@
             guideImageBase64: "",
             cropMeta: item.cropMeta
           };
+          await sendPayloadWithRetry(cropPayload, 3);
 
-          await sendPayloadWithRetry(payload, 3);
+          // 2) 원본 파일 전송 ([원본] 접두사 + 고화질 시 _고화질 접미사)
+          if (item.rawFileDataUrl) {
+            startSmoothProgress(
+              rangeMid,
+              rangeEnd,
+              `원본 파일을 함께 안전하게 전송 중입니다 (${i + 1} / ${totalItems}장)`,
+              `${item.sizeObj.label} (${item.orientLabel}) 원본 파일을 백업 전송하고 있습니다...`
+            );
+
+            const origExt = item.rawFileExt || "jpg";
+            const origFileName = `[원본]${baseFileStem}.${origExt}`;
+            const origPayload = {
+              botCheck: "",
+              orderMode: orderMode,
+              editCode: editCode,
+              customerName: customerName,
+              phone: phone,
+              storeOrderNo: storeOrderNo,
+              optionsSummary: optionsSummary,
+              consentLog: consentRecord,
+              consentPrivacy: "Y",
+              consentQualityBleed: "Y",
+              consentNoRefund: "Y",
+              consentTimestamp: nowIso,
+              totalQty: totalItems,
+              totalPrice: state.isPaid ? 0 : summary.grandTotal,
+              isFirstItem: false,
+              fileName: origFileName,
+              imageBase64: item.rawFileDataUrl,
+              guideFileName: "",
+              guideImageBase64: "",
+              cropMeta: item.cropMeta
+            };
+            await sendPayloadWithRetry(origPayload, 3);
+          }
         }
 
         stopSmoothProgress();
@@ -3073,17 +3209,12 @@
           paidArea.style.display = "none";
           unpaidArea.style.display = "block";
 
-          // 유료 결제 대상 상품만 간결히 정리 (무료 증정 항목 제외)
           const paidItems = summary.items.filter((it) => !it.isFree);
           const freeItems = summary.items.filter((it) => it.isFree);
-
           const simplePaidLines = paidItems.map((it) => `• ${it.sizeObj.label} / ${it.stand} : 1개`);
-
-          // 무료증정 또는 2+1 혜택이 포함된 경우에만 표시
           const giftLine = freeItems.length > 0
             ? `\n🎁 무료증정 : ${freeItems.length}개 (2+1 이벤트 혜택 포함 총 ${totalItems}장 제작)`
             : "";
-
           const shippingTag = summary.shippingFee === 0 ? "무료배송" : "배송비포함";
 
           document.getElementById("paStoreOrderSummaryText").textContent =
@@ -3241,7 +3372,7 @@
         state.imgRot = (state.imgRot + 90) % 360;
         state.offsetX = 0;
         state.offsetY = 0;
-        evaluateImageQuality();
+        evaluateImageQualityInternal();
         drawPhotoInFrame();
       });
 
@@ -3249,25 +3380,25 @@
         updateZoomUI(1);
         state.offsetX = 0;
         state.offsetY = 0;
-        evaluateImageQuality();
+        evaluateImageQualityInternal();
         drawPhotoInFrame();
       });
 
       document.getElementById("paZoomSlider").addEventListener("input", (e) => {
         updateZoomUI(parseFloat(e.target.value));
-        evaluateImageQuality();
+        evaluateImageQualityInternal();
         drawPhotoInFrame();
       });
 
       document.getElementById("paZoomOutBtn").addEventListener("click", () => {
         updateZoomUI(state.zoom - 0.15);
-        evaluateImageQuality();
+        evaluateImageQualityInternal();
         drawPhotoInFrame();
       });
 
       document.getElementById("paZoomInBtn").addEventListener("click", () => {
         updateZoomUI(state.zoom + 0.15);
-        evaluateImageQuality();
+        evaluateImageQualityInternal();
         drawPhotoInFrame();
       });
 
@@ -3308,7 +3439,7 @@
           if (lastPinchDist > 0) {
             const deltaScale = dist / lastPinchDist;
             updateZoomUI(state.zoom * deltaScale);
-            evaluateImageQuality();
+            evaluateImageQualityInternal();
             drawPhotoInFrame();
           }
           lastPinchDist = dist;
@@ -3333,60 +3464,23 @@
         e.preventDefault();
         const step = e.deltaY < 0 ? 0.12 : -0.12;
         updateZoomUI(state.zoom + step);
-        evaluateImageQuality();
+        evaluateImageQualityInternal();
         drawPhotoInFrame();
       }, { passive: false });
 
+      // [시안 확정하기] 클릭 시: 조건부 저화질/과다확대 확인 모달(단일 확인 버튼) → 닫으면 바로 4단계 이동
       document.getElementById("paConfirmCropBtn").addEventListener("click", () => {
-        if (state.qualityLevel === "4단계_주의") {
-          const proceed = confirm(
-            "⚠️ [저화질 주의 안내]\n\n" +
-            "현재 선택하신 사진은 선택한 액자 크기 대비 해상도가 낮아 실제 인쇄 시 화면보다 흐리거나 픽셀이 깨져 보일 수 있습니다.\n\n" +
-            "• 고화질 원본 사진으로 바꾸시려면 [취소]를 누른 뒤 상단 [📷 변경]을 선택해 주세요.\n" +
-            "• 화질 저하를 감수하고 이 사진 그대로 시안을 확정하시려면 [확인]을 눌러주세요."
-          );
-          if (!proceed) return;
+        evaluateImageQualityInternal();
+        if (state.needsQualityCheck) {
+          document.getElementById("paQualWarnModal").classList.add("open");
+          return;
         }
+        finalizeCurrentCropAndGoStep4();
+      });
 
-        const printCropDataUrl = exportHighResPrintCrop();
-        const { wCm, hCm } = getActiveFrameCm();
-        const orientLabel = (wCm === hCm) ? "정사각" : (wCm > hCm ? "가로형" : "세로형");
-        const previewCanvas = document.getElementById("paEditorCanvas");
-        const isThirdGiftSlot = ((state.cart.length + 1) % 3 === 0);
-
-        state.cart.push({
-          sizeObj: state.selectedSize,
-          stand: state.selectedStand,
-          orientLabel: orientLabel,
-          isGiftItem: state.isGiftSelectionMode || isThirdGiftSlot,
-          qualityLevel: state.qualityLevel,
-          qualityLabel: state.qualityLabel,
-          qualityToken: state.qualityToken,
-          qualityDetail: state.qualityDetail,
-          rawFileDataUrl: state.rawFileDataUrl,
-          rawFileExt: state.rawFileExt,
-          imgFileKB: state.imgFileKB,
-          printCropDataUrl: printCropDataUrl,
-          cropMeta: {
-            wCm: wCm,
-            hCm: hCm,
-            orient: state.orient,
-            imgRot: state.imgRot,
-            zoom: state.zoom,
-            offsetX: state.offsetX,
-            offsetY: state.offsetY,
-            canvasW: previewCanvas ? previewCanvas.width : 1,
-            canvasH: previewCanvas ? previewCanvas.height : 1,
-            origW: state.imgObj ? state.imgObj.width : 1,
-            origH: state.imgObj ? state.imgObj.height : 1
-          }
-        });
-
-        state.isGiftSelectionMode = false;
-        state.imgObj = null;
-        state.rawFileDataUrl = "";
-        document.getElementById("paPhotoInput").value = "";
-        goToStep(4);
+      document.getElementById("paQualModalConfirmBtn").addEventListener("click", () => {
+        document.getElementById("paQualWarnModal").classList.remove("open");
+        finalizeCurrentCropAndGoStep4();
       });
 
       document.getElementById("paSubmitOrderBtn").addEventListener("click", submitAllToGoogle);

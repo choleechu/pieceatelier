@@ -1141,16 +1141,59 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .pa-qual-badge {
-      padding: 3px 9px;
+
+    /* 고정 카카오톡 접수 안내 배지 */
+    .pa-kakao-info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
       border-radius: 999px;
+      background: linear-gradient(135deg, #FFFDF0 0%, #FFF6C8 100%);
+      border: 1.5px solid #EAD26B;
+      color: #4A3500;
+      font-size: 12px;
       font-weight: 800;
-      font-size: 11.5px;
+      line-height: 1.35;
     }
-    .pa-qual-best { background-color: #E8F7EE; color: #167A43; }
-    .pa-qual-good { background-color: #EEF5FF; color: #245EA8; }
-    .pa-qual-fair { background-color: #FFF8D6; color: #78350F; }
-    .pa-qual-warn { background-color: #FFF2E8; color: #C2591B; }
+
+    /* 품질 확인 안내 모달 */
+    .pa-qual-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 43, 31, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 99995;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .pa-qual-modal.open { display: flex; }
+    .pa-qual-modal-box {
+      width: 100%;
+      max-width: 400px;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--pa-sand);
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(61, 43, 31, 0.28);
+    }
+    .pa-qual-modal-icon { font-size: 36px; line-height: 1; margin-bottom: 10px; }
+    .pa-qual-modal-title { margin: 0 0 10px; font-size: 17.5px; font-weight: 900; color: var(--pa-brown); }
+    .pa-qual-modal-desc { margin: 0 0 14px; font-size: 13.5px; line-height: 1.6; color: var(--pa-brown-sub); }
+    .pa-qual-modal-highlight {
+      background: linear-gradient(135deg, #FFF3EE 0%, #FCECE8 100%);
+      border: 1.5px solid var(--pa-peach-deep);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #B43E2C;
+      line-height: 1.45;
+    }
 
     .pa-canvas-stage {
       width: 100%;
@@ -1789,7 +1832,6 @@
        ========================================================= */
     .pa-complete-box { text-align: center; padding: 4px 2px; }
 
-    /* 접수코드 미리보기 박스 (최상단 배치) */
     .pa-done-clip-box {
       background-color: var(--pa-ivory);
       border: 1.5px dashed var(--pa-peach-deep);
@@ -1804,7 +1846,6 @@
       margin-bottom: 14px;
     }
 
-    /* 클립보드 복사 완료 알약 배지 (박스 아래 배치 + 충분한 여백) */
     .pa-done-copy-badge {
       display: inline-block;
       background-color: #DCFCE7;
@@ -1817,7 +1858,6 @@
       margin: 0 0 10px;
     }
 
-    /* 가벼운 텍스트 링크형 재복사 버튼 */
     .pa-recopy-link-btn {
       display: inline-flex;
       align-items: center;
@@ -1835,7 +1875,6 @@
     }
     .pa-recopy-link-btn:hover { color: var(--pa-brown); }
 
-    /* 버튼 터치 유도 손가락 아이콘 애니메이션 */
     @keyframes paTapHint {
       0%, 100% { transform: translateY(0) scale(1); }
       45% { transform: translateY(-2px) scale(1.14); }
@@ -1848,7 +1887,6 @@
       animation: paTapHint 1.4s ease-in-out infinite;
     }
 
-    /* 단일 통합 유의사항 & 붙여넣기 안내 카드 */
     .pa-done-unified-card {
       background-color: #FFFDF8;
       border: 1.5px solid var(--pa-sand-strong);
@@ -1876,7 +1914,6 @@
       gap: 5px;
     }
 
-    /* 창 너비와 관계없이 항상 노출되는 QR 코드 안내 카드 (1.5배 확대) */
     .pa-done-pc-qr-card {
       display: flex;
       align-items: center;
@@ -1946,7 +1983,6 @@
       box-shadow: 0 4px 0 #029E47, 0 8px 18px rgba(3, 199, 90, 0.25);
     }
 
-    /* 미결제 고객 하단 상담 유도 카드 (타이틀 크기 확대 & 배지 포인트) */
     .pa-kakao-action-card {
       background: linear-gradient(135deg, #FFFDF2 0%, #FFF9DF 100%);
       border: 1.5px solid #EED468;
@@ -2458,7 +2494,7 @@
           </div>
 
           <div class="pa-ed-status-row">
-            <span id="paQualityBadge" class="pa-qual-badge pa-qual-best">1단계: 고화질 추정</span>
+            <span class="pa-kakao-info-pill">💬 사진 접수 후 접수코드나 성함, 연락처를 피스아틀리에 카카오톡 채널 채팅창에 올려주세요.</span>
             <span id="paOrientSizeText" style="color:var(--pa-brown-sub); font-weight:700;">세로형 5.4 × 8.6cm (라운드 마감)</span>
           </div>
 
@@ -2842,6 +2878,23 @@
     </div>
   </div>
 
+  <!-- 품질 확인 안내 모달 (시안 확정하기 클릭 시 조건부 노출 · 단일 [확인] 버튼) -->
+  <div class="pa-qual-modal" id="paQualWarnModal" role="alertdialog" aria-modal="true" aria-labelledby="paQualModalTitle">
+    <div class="pa-qual-modal-box">
+      <div class="pa-qual-modal-icon" aria-hidden="true">💬</div>
+      <h3 class="pa-qual-modal-title" id="paQualModalTitle">사진 품질 확인 안내</h3>
+      <p class="pa-qual-modal-desc">
+        사진의 품질 확인이 필요합니다.<br />
+        접수 후, 카카오톡 채널 채팅창에 문의해 주시면<br />
+        영업시간내 담당자가 확인해 드리겠습니다.
+      </p>
+      <div class="pa-qual-modal-highlight">
+        다시 편집하지 마세요,<br />저희가 도움드리겠습니다!
+      </div>
+      <button type="button" class="pa-cta-btn" id="paQualModalConfirmBtn">확인</button>
+    </div>
+  </div>
+
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxC19rC4KewpKY-jOTYBmyaWTRd5FCoedR2ZZ9pduZcPZ4uOsdKTLfVOsa0vwYtSbzCQw/exec";
     const HUB_URL = "pa_editor.html";
@@ -2916,15 +2969,14 @@
         loadedImage: null,
         originalFileDataUrl: "",
         originalFileName: "",
+        fileKB: 0,
         imgRotation: 0,
         zoomScale: 1,
         panX: 0,
         panY: 0,
         confirmed: false,
+        needsQualityCheck: false,
         templateObj: null,
-        qualityLevel: "1단계_고화질추정",
-        qualityLabel: "고화질 추정",
-        qualityToken: "1단계-고화질추정",
         textContent: "",
         textFont: "'Gowun Batang', serif",
         textColor: "#3D2B1F",
@@ -3128,6 +3180,7 @@
       const slot = sideSlots.back;
       slot.templateObj = tpl;
       slot.originalFileName = `template_${tpl.id}_${tpl.name}.png`;
+      slot.fileKB = 0;
       slot.originalFileDataUrl = createTemplateDataUrl(tpl, isPortrait ? 1322 : 2078, isPortrait ? 2078 : 1322, false, false);
       slot.textContent = tpl.text;
       slot.textFont = tpl.font;
@@ -3709,7 +3762,6 @@
         document.getElementById("paZoomValText").textContent = `${Math.round(slot.zoomScale * 100)}%`;
         layoutCardFrame();
         renderEditorCanvas();
-        evaluateImageQuality();
       } else {
         uploadPickerArea.style.display = "block";
         inlineEditor.classList.remove("active");
@@ -3736,6 +3788,7 @@
       if (!file) return;
       const slot = sideSlots[activeSide];
       slot.originalFileName = file.name;
+      slot.fileKB = Math.round(file.size / 1024);
       slot.templateObj = null;
 
       if (activeSide === "back") {
@@ -3907,21 +3960,18 @@
 
     function evaluateImageQuality() {
       const slot = sideSlots[activeSide];
-      if (!slot.loadedImage) return;
+      if (!slot || !slot.loadedImage) return false;
 
-      const badge = document.getElementById("paQualityBadge");
+      // 뒷면 20종 템플릿은 고해상도 자동 생성이므로 경고 제외
       if (selectedBackTemplateId && activeSide === "back") {
-        badge.className = "pa-qual-badge pa-qual-best";
-        badge.textContent = "1단계: 고화질 추정 (템플릿)";
-        slot.qualityLevel = "1단계_고화질추정";
-        slot.qualityLabel = "고화질 추정";
-        slot.qualityToken = "1단계-고화질추정";
-        return;
+        slot.needsQualityCheck = false;
+        return false;
       }
 
       const isSwapped = (slot.imgRotation % 180 !== 0);
       const iw = isSwapped ? slot.loadedImage.height : slot.loadedImage.width;
       const ih = isSwapped ? slot.loadedImage.width : slot.loadedImage.height;
+      const origShortPx = Math.min(iw, ih);
 
       const totalWcm = isPortrait ? (CARD_HEIGHT_CM + BLEED_CM * 2) : (CARD_WIDTH_CM + BLEED_CM * 2);
       const totalHcm = isPortrait ? (CARD_WIDTH_CM + BLEED_CM * 2) : (CARD_HEIGHT_CM + BLEED_CM * 2);
@@ -3935,34 +3985,14 @@
       } else {
         croppedH = iw / frameRatio;
       }
+      const effectiveShortPx = Math.min(croppedW, croppedH) / slot.zoomScale;
 
-      const effectiveShortPx = Math.round(Math.min(croppedW, croppedH) / slot.zoomScale);
+      const isUnder1000 = (origShortPx < 1000);
+      const isUnder70Pct = (effectiveShortPx <= origShortPx * 0.70);
+      const isUnder1MB = (slot.fileKB > 0 && slot.fileKB < 1024);
 
-      if (effectiveShortPx >= 2000) {
-        badge.className = "pa-qual-badge pa-qual-best";
-        badge.textContent = `1단계: 고화질 추정 (짧은변 ${effectiveShortPx}px)`;
-        slot.qualityLevel = "1단계_고화질추정";
-        slot.qualityLabel = "고화질 추정";
-        slot.qualityToken = "1단계-고화질추정";
-      } else if (effectiveShortPx >= 1500) {
-        badge.className = "pa-qual-badge pa-qual-good";
-        badge.textContent = `2단계: 보통 인쇄 적합 추정 (짧은변 ${effectiveShortPx}px)`;
-        slot.qualityLevel = "2단계_보통인쇄적합추정";
-        slot.qualityLabel = "보통 인쇄 적합 추정";
-        slot.qualityToken = "2단계-보통인쇄적합추정";
-      } else if (effectiveShortPx >= 1000) {
-        badge.className = "pa-qual-badge pa-qual-fair";
-        badge.textContent = `3단계: 주의, 다소 흐릴 수 있음 (짧은변 ${effectiveShortPx}px)`;
-        slot.qualityLevel = "3단계_주의";
-        slot.qualityLabel = "주의, 다소 흐릴 수 있음";
-        slot.qualityToken = "3단계-주의다소흐릴수있음";
-      } else {
-        badge.className = "pa-qual-badge pa-qual-warn";
-        badge.textContent = `4단계: 저화질 재업로드 혹은 상담필요 (짧은변 ${effectiveShortPx}px)`;
-        slot.qualityLevel = "4단계_주의";
-        slot.qualityLabel = "저화질 재업로드 혹은 상담필요";
-        slot.qualityToken = "4단계-저화질재업로드상담필요";
-      }
+      slot.needsQualityCheck = isUnder1000 || isUnder70Pct || isUnder1MB;
+      return slot.needsQualityCheck;
     }
 
     document.getElementById("paToggleOrientBtn").addEventListener("click", () => {
@@ -3973,7 +4003,6 @@
       sideSlots.back.panY = 0;
       layoutCardFrame();
       renderEditorCanvas();
-      evaluateImageQuality();
     });
 
     document.getElementById("paRotateImgBtn").addEventListener("click", () => {
@@ -3982,7 +4011,6 @@
       slot.panX = 0;
       slot.panY = 0;
       renderEditorCanvas();
-      evaluateImageQuality();
     });
 
     document.getElementById("paResetPosBtn").addEventListener("click", () => {
@@ -3995,7 +4023,6 @@
       document.getElementById("paZoomSlider").value = "1";
       document.getElementById("paZoomValText").textContent = "100%";
       renderEditorCanvas();
-      evaluateImageQuality();
     });
 
     const zoomSlider = document.getElementById("paZoomSlider");
@@ -4004,7 +4031,6 @@
       slot.zoomScale = parseFloat(zoomSlider.value);
       document.getElementById("paZoomValText").textContent = `${Math.round(slot.zoomScale * 100)}%`;
       renderEditorCanvas();
-      evaluateImageQuality();
     });
 
     document.getElementById("paZoomOutBtn").addEventListener("click", () => {
@@ -4013,7 +4039,6 @@
       zoomSlider.value = String(slot.zoomScale);
       document.getElementById("paZoomValText").textContent = `${Math.round(slot.zoomScale * 100)}%`;
       renderEditorCanvas();
-      evaluateImageQuality();
     });
 
     document.getElementById("paZoomInBtn").addEventListener("click", () => {
@@ -4022,7 +4047,6 @@
       zoomSlider.value = String(slot.zoomScale);
       document.getElementById("paZoomValText").textContent = `${Math.round(slot.zoomScale * 100)}%`;
       renderEditorCanvas();
-      evaluateImageQuality();
     });
 
     fixedFrame.addEventListener("pointerdown", (e) => {
@@ -4066,7 +4090,6 @@
         zoomSlider.value = String(slot.zoomScale);
         document.getElementById("paZoomValText").textContent = `${Math.round(slot.zoomScale * 100)}%`;
         renderEditorCanvas();
-        evaluateImageQuality();
       }
     }, { passive: true });
 
@@ -4306,7 +4329,7 @@
       return outCanvas.toDataURL("image/png");
     }
 
-    document.getElementById("paConfirmCropBtn").addEventListener("click", () => {
+    function proceedAfterConfirmCrop() {
       const currentSlot = sideSlots[activeSide];
       if (!currentSlot.loadedImage) return;
       currentSlot.confirmed = true;
@@ -4340,7 +4363,6 @@
           panX: sideSlots.front.panX,
           panY: sideSlots.front.panY,
           templateObj: null,
-          qualityToken: sideSlots.front.qualityToken || "1단계-고화질추정",
           guideDataUrl: frontGuide
         },
         backSlot: isDoubleSidedMode() ? {
@@ -4352,7 +4374,6 @@
           panX: sideSlots.back.panX,
           panY: sideSlots.back.panY,
           templateObj: sideSlots.back.templateObj || null,
-          qualityToken: sideSlots.back.qualityToken || "1단계-고화질추정",
           textContent: sideSlots.back.textContent,
           textFont: sideSlots.back.textFont,
           textColor: sideSlots.back.textColor,
@@ -4364,6 +4385,21 @@
 
       renderCartPage();
       goToStep(4);
+    }
+
+    document.getElementById("paConfirmCropBtn").addEventListener("click", () => {
+      const currentSlot = sideSlots[activeSide];
+      if (!currentSlot.loadedImage) return;
+      if (evaluateImageQuality()) {
+        document.getElementById("paQualWarnModal").classList.add("open");
+        return;
+      }
+      proceedAfterConfirmCrop();
+    });
+
+    document.getElementById("paQualModalConfirmBtn").addEventListener("click", () => {
+      document.getElementById("paQualWarnModal").classList.remove("open");
+      proceedAfterConfirmCrop();
     });
 
     function renderCartPage() {
@@ -4853,27 +4889,24 @@
         const seqToken = `${idx + 1}-${totalCardGroups}`;
 
         if (item.backSlot) {
-          const frontQualToken = sanitizeToken(item.frontSlot.qualityToken || "1단계-고화질추정", "1단계-고화질추정");
           const frontPrintDataUrl = exportHighResPhotocardCrop(item.frontSlot, item.isPortrait, false);
-          const frontFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_양면앞_${magnetToken}_${sameQtyToken}_${seqToken}_${frontQualToken}.png`;
+          const frontFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_양면앞_${magnetToken}_${sameQtyToken}_${seqToken}.png`;
           uploadTasks.push({
             label: `${idx + 1}번 시안 앞면 (${bd.totalQty}장)`,
             printDataUrl: frontPrintDataUrl,
             printFileName: frontFileName
           });
 
-          const backQualToken = sanitizeToken(item.backSlot.qualityToken || "1단계-고화질추정", "1단계-고화질추정");
           const backPrintDataUrl = exportHighResPhotocardCrop(item.backSlot, item.isPortrait, true);
-          const backFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_양면뒤_${magnetToken}_${sameQtyToken}_${seqToken}_${backQualToken}.png`;
+          const backFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_양면뒤_${magnetToken}_${sameQtyToken}_${seqToken}.png`;
           uploadTasks.push({
             label: `${idx + 1}번 시안 뒷면 (${bd.totalQty}장)`,
             printDataUrl: backPrintDataUrl,
             printFileName: backFileName
           });
         } else {
-          const frontQualToken = sanitizeToken(item.frontSlot.qualityToken || "1단계-고화질추정", "1단계-고화질추정");
           const frontPrintDataUrl = exportHighResPhotocardCrop(item.frontSlot, item.isPortrait, false);
-          const frontFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_단면_${magnetToken}_${sameQtyToken}_${seqToken}_${frontQualToken}.png`;
+          const frontFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_단면_${magnetToken}_${sameQtyToken}_${seqToken}.png`;
           uploadTasks.push({
             label: `${idx + 1}번 시안 (${bd.totalQty}장)`,
             printDataUrl: frontPrintDataUrl,
