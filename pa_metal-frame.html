@@ -1700,7 +1700,7 @@
           </div>
 
           <div class="pa-ed-status-row">
-            <span id="paQualityBadge" class="pa-qual-badge pa-qual-best">1단계: 최상·추천 화질</span>
+            <span id="paQualityBadge" class="pa-qual-badge pa-qual-best">1단계: 고화질 추정</span>
             <span style="color:var(--pa-brown-sub);">노란 점선(약 2mm) 기준 정면 노출</span>
           </div>
 
@@ -1975,15 +1975,15 @@
     const BLEED_CM = 0.2;
 
     const SIZE_OPTIONS = [
-      { id: "12x8",      label: "12 × 8 cm",      w: 12,   h: 8,    alu: 7900,  mdf: 8900,  comingSoon: false, storeGroup: "AB", bestPx: 1800, goodPx: 1400, fairPx: 1000, bestKB: 1200, minKB: 400 },
-      { id: "11x11",     label: "11 × 11 cm",     w: 11,   h: 11,   alu: 9900,  mdf: 11400, comingSoon: false, storeGroup: "AB", bestPx: 1800, goodPx: 1400, fairPx: 1000, bestKB: 1200, minKB: 400 },
-      { id: "15x10",     label: "15 × 10 cm",     w: 15,   h: 10,   alu: 11900, mdf: 13400, comingSoon: false, storeGroup: "AB", bestPx: 2200, goodPx: 1700, fairPx: 1200, bestKB: 1500, minKB: 500 },
-      { id: "17.8x12.7", label: "17.8 × 12.7 cm", w: 17.8, h: 12.7, alu: 14900, mdf: 16400, comingSoon: false, storeGroup: "AB", bestPx: 2600, goodPx: 2000, fairPx: 1400, bestKB: 1800, minKB: 600 },
-      { id: "16x16",     label: "16 × 16 cm",     w: 16,   h: 16,   alu: 16400, mdf: 17800, comingSoon: false, storeGroup: "AB", bestPx: 2500, goodPx: 1950, fairPx: 1400, bestKB: 1800, minKB: 600 },
-      { id: "20.3x15.2", label: "20.3 × 15.2 cm", w: 20.3, h: 15.2, alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "B",  bestPx: 3000, goodPx: 2300, fairPx: 1600, bestKB: 2200, minKB: 700 },
-      { id: "20x20",     label: "20 × 20 cm",     w: 20,   h: 20,   alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 3000, goodPx: 2300, fairPx: 1600, bestKB: 2200, minKB: 700 },
-      { id: "27x20.3",   label: "27 × 20.3 cm",   w: 27,   h: 20.3, alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 3600, goodPx: 2800, fairPx: 2000, bestKB: 2600, minKB: 900 },
-      { id: "29.7x21",   label: "29.7 × 21 cm",   w: 29.7, h: 21,   alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 4000, goodPx: 3100, fairPx: 2200, bestKB: 3000, minKB: 1000 }
+      { id: "12x8",      label: "12 × 8 cm",      w: 12,   h: 8,    alu: 7900,  mdf: 8900,  comingSoon: false, storeGroup: "AB", bestPx: 3000, goodPx: 2500, fairPx: 2000, warnPx: 1400 },
+      { id: "11x11",     label: "11 × 11 cm",     w: 11,   h: 11,   alu: 9900,  mdf: 11400, comingSoon: false, storeGroup: "AB", bestPx: 3500, goodPx: 2900, fairPx: 2300, warnPx: 1600 },
+      { id: "15x10",     label: "15 × 10 cm",     w: 15,   h: 10,   alu: 11900, mdf: 13400, comingSoon: false, storeGroup: "AB", bestPx: 3300, goodPx: 2800, fairPx: 2200, warnPx: 1500 },
+      { id: "17.8x12.7", label: "17.8 × 12.7 cm", w: 17.8, h: 12.7, alu: 14900, mdf: 16400, comingSoon: false, storeGroup: "AB", bestPx: 3800, goodPx: 3200, fairPx: 2500, warnPx: 1800 },
+      { id: "16x16",     label: "16 × 16 cm",     w: 16,   h: 16,   alu: 16400, mdf: 17800, comingSoon: false, storeGroup: "AB", bestPx: 4300, goodPx: 3600, fairPx: 2900, warnPx: 2000 },
+      { id: "20.3x15.2", label: "20.3 × 15.2 cm", w: 20.3, h: 15.2, alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "B",  bestPx: 4200, goodPx: 3500, fairPx: 2800, warnPx: 1950 },
+      { id: "20x20",     label: "20 × 20 cm",     w: 20,   h: 20,   alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 5000, goodPx: 4200, fairPx: 3300, warnPx: 2300 },
+      { id: "27x20.3",   label: "27 × 20.3 cm",   w: 27,   h: 20.3, alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 5100, goodPx: 4200, fairPx: 3400, warnPx: 2400 },
+      { id: "29.7x21",   label: "29.7 × 21 cm",   w: 29.7, h: 21,   alu: 0,     mdf: 0,     comingSoon: true,  storeGroup: "C",  bestPx: 5200, goodPx: 4300, fairPx: 3500, warnPx: 2400 }
     ];
 
     const state = {
@@ -2004,8 +2004,9 @@
       zoom: 1,
       offsetX: 0,
       offsetY: 0,
-      qualityLevel: "1단계_최상",
-      qualityLabel: "최상(추천화질)",
+      qualityLevel: "1단계_고화질추정",
+      qualityLabel: "고화질 추정",
+      qualityToken: "1단계-고화질추정",
       qualityDetail: "",
       activeEditCode: "",
       kakaoCopyPayload: ""
@@ -2374,33 +2375,52 @@
 
     function evaluateImageQuality() {
       const s = state.selectedSize;
-      const { w, h } = getRotatedImgDims();
-      const longSide = Math.max(w, h);
-      const effectivePx = Math.round(longSide / state.zoom);
+      const { w: rw, h: rh } = getRotatedImgDims();
+      const { wCm, hCm } = getActiveFrameCm();
+      const frameRatio = wCm / hCm;
+      const imgRatio = rw / rh;
+
+      // 실제 액자 비율에 맞춰 크롭(Cover) 후 남는 원본 픽셀 계산
+      let croppedW = rw;
+      let croppedH = rh;
+      if (imgRatio > frameRatio) {
+        // 이미지가 액자보다 가로로 더 넓음 -> 좌우가 잘림
+        croppedW = rh * frameRatio;
+      } else {
+        // 이미지가 액자보다 세로로 더 길음 -> 상하가 잘림
+        croppedH = rw / frameRatio;
+      }
+
+      // 확대(Zoom)까지 반영한 실제 인쇄 영역의 짧은 변 픽셀
+      const effectiveShortPx = Math.round(Math.min(croppedW, croppedH) / state.zoom);
       const badge = document.getElementById("paQualityBadge");
 
-      if (effectivePx >= s.bestPx && state.imgFileKB >= s.bestKB) {
+      if (effectiveShortPx >= s.bestPx) {
         badge.className = "pa-qual-badge pa-qual-best";
-        badge.textContent = `1단계: 최상·추천 화질 (${effectivePx}px)`;
-        state.qualityLevel = "1단계_최상";
-        state.qualityLabel = "최상(추천화질)";
-      } else if (effectivePx >= s.goodPx && state.imgFileKB >= s.minKB) {
+        badge.textContent = `1단계: 고화질 추정 (짧은변 ${effectiveShortPx}px)`;
+        state.qualityLevel = "1단계_고화질추정";
+        state.qualityLabel = "고화질 추정";
+        state.qualityToken = "1단계-고화질추정";
+      } else if (effectiveShortPx >= s.goodPx) {
         badge.className = "pa-qual-badge pa-qual-good";
-        badge.textContent = `2단계: 좋음·권장 화질 (${effectivePx}px)`;
-        state.qualityLevel = "2단계_좋음";
-        state.qualityLabel = "좋음(권장화질)";
-      } else if (effectivePx >= s.fairPx) {
+        badge.textContent = `2단계: 보통 인쇄 적합 추정 (짧은변 ${effectiveShortPx}px)`;
+        state.qualityLevel = "2단계_보통인쇄적합추정";
+        state.qualityLabel = "보통 인쇄 적합 추정";
+        state.qualityToken = "2단계-보통인쇄적합추정";
+      } else if (effectiveShortPx >= s.warnPx) {
         badge.className = "pa-qual-badge pa-qual-fair";
-        badge.textContent = `3단계: 보통·인쇄 가능 화질 (${effectivePx}px)`;
-        state.qualityLevel = "3단계_보통";
-        state.qualityLabel = "보통(인쇄가능화질)";
+        badge.textContent = `3단계: 주의, 다소 흐릴 수 있음 (짧은변 ${effectiveShortPx}px)`;
+        state.qualityLevel = "3단계_주의";
+        state.qualityLabel = "주의, 다소 흐릴 수 있음";
+        state.qualityToken = "3단계-주의다소흐릴수있음";
       } else {
         badge.className = "pa-qual-badge pa-qual-warn";
-        badge.textContent = `4단계: 주의·저화질 흐림 예상 (${effectivePx}px)`;
+        badge.textContent = `4단계: 저화질 재업로드 혹은 상담필요 (짧은변 ${effectiveShortPx}px)`;
         state.qualityLevel = "4단계_주의";
-        state.qualityLabel = "주의(저화질경고)";
+        state.qualityLabel = "저화질 재업로드 혹은 상담필요";
+        state.qualityToken = "4단계-저화질재업로드상담필요";
       }
-      state.qualityDetail = `${state.qualityLevel}_${effectivePx}px_${state.imgFileKB}KB`;
+      state.qualityDetail = `${state.qualityToken}_${effectiveShortPx}px_${state.imgFileKB}KB`;
     }
 
     function setupFixedFrameAndDraw() {
@@ -2983,7 +3003,8 @@
 
           const sizeToken = sanitizeToken(item.sizeObj.id, "12x8");
           const standToken = sanitizeToken(item.stand + (item.isFree ? "(증정)" : ""), "알루미늄스탠드");
-          const printFileName = `${safeCustomer}_${safeOrderCode}_메탈액자_${sizeToken}_${standToken}_1-1_${i + 1}-${totalItems}.png`;
+          const qualityToken = sanitizeToken(item.qualityToken || "1단계-고화질추정", "1단계-고화질추정");
+          const printFileName = `${safeCustomer}_${safeOrderCode}_메탈액자_${sizeToken}_${standToken}_1-1_${i + 1}-${totalItems}_${qualityToken}.png`;
 
           const payload = {
             botCheck: "",
@@ -3340,6 +3361,7 @@
           isGiftItem: state.isGiftSelectionMode || isThirdGiftSlot,
           qualityLevel: state.qualityLevel,
           qualityLabel: state.qualityLabel,
+          qualityToken: state.qualityToken,
           qualityDetail: state.qualityDetail,
           rawFileDataUrl: state.rawFileDataUrl,
           rawFileExt: state.rawFileExt,

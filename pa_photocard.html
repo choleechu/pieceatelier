@@ -2458,7 +2458,7 @@
           </div>
 
           <div class="pa-ed-status-row">
-            <span id="paQualityBadge" class="pa-qual-badge pa-qual-best">1단계: 최상·추천 화질</span>
+            <span id="paQualityBadge" class="pa-qual-badge pa-qual-best">1단계: 고화질 추정</span>
             <span id="paOrientSizeText" style="color:var(--pa-brown-sub); font-weight:700;">세로형 5.4 × 8.6cm (라운드 마감)</span>
           </div>
 
@@ -2922,6 +2922,9 @@
         panY: 0,
         confirmed: false,
         templateObj: null,
+        qualityLevel: "1단계_고화질추정",
+        qualityLabel: "고화질 추정",
+        qualityToken: "1단계-고화질추정",
         textContent: "",
         textFont: "'Gowun Batang', serif",
         textColor: "#3D2B1F",
@@ -3905,32 +3908,60 @@
     function evaluateImageQuality() {
       const slot = sideSlots[activeSide];
       if (!slot.loadedImage) return;
-      const isSwapped = (slot.imgRotation % 180 !== 0);
-      const iw = isSwapped ? slot.loadedImage.height : slot.loadedImage.width;
-      const ih = isSwapped ? slot.loadedImage.width : slot.loadedImage.height;
-      const effectiveW = iw / slot.zoomScale;
-      const effectiveH = ih / slot.zoomScale;
-      const minSide = Math.min(effectiveW, effectiveH);
 
       const badge = document.getElementById("paQualityBadge");
       if (selectedBackTemplateId && activeSide === "back") {
         badge.className = "pa-qual-badge pa-qual-best";
-        badge.textContent = "템플릿 고해상도 인쇄 최적화";
+        badge.textContent = "1단계: 고화질 추정 (템플릿)";
+        slot.qualityLevel = "1단계_고화질추정";
+        slot.qualityLabel = "고화질 추정";
+        slot.qualityToken = "1단계-고화질추정";
         return;
       }
 
-      if (minSide >= 1200) {
+      const isSwapped = (slot.imgRotation % 180 !== 0);
+      const iw = isSwapped ? slot.loadedImage.height : slot.loadedImage.width;
+      const ih = isSwapped ? slot.loadedImage.width : slot.loadedImage.height;
+
+      const totalWcm = isPortrait ? (CARD_HEIGHT_CM + BLEED_CM * 2) : (CARD_WIDTH_CM + BLEED_CM * 2);
+      const totalHcm = isPortrait ? (CARD_WIDTH_CM + BLEED_CM * 2) : (CARD_HEIGHT_CM + BLEED_CM * 2);
+      const frameRatio = totalWcm / totalHcm;
+      const imgRatio = iw / ih;
+
+      let croppedW = iw;
+      let croppedH = ih;
+      if (imgRatio > frameRatio) {
+        croppedW = ih * frameRatio;
+      } else {
+        croppedH = iw / frameRatio;
+      }
+
+      const effectiveShortPx = Math.round(Math.min(croppedW, croppedH) / slot.zoomScale);
+
+      if (effectiveShortPx >= 2000) {
         badge.className = "pa-qual-badge pa-qual-best";
-        badge.textContent = "1단계: 최상·추천 화질";
-      } else if (minSide >= 900) {
+        badge.textContent = `1단계: 고화질 추정 (짧은변 ${effectiveShortPx}px)`;
+        slot.qualityLevel = "1단계_고화질추정";
+        slot.qualityLabel = "고화질 추정";
+        slot.qualityToken = "1단계-고화질추정";
+      } else if (effectiveShortPx >= 1500) {
         badge.className = "pa-qual-badge pa-qual-good";
-        badge.textContent = "2단계: 좋음·권장 화질";
-      } else if (minSide >= 650) {
+        badge.textContent = `2단계: 보통 인쇄 적합 추정 (짧은변 ${effectiveShortPx}px)`;
+        slot.qualityLevel = "2단계_보통인쇄적합추정";
+        slot.qualityLabel = "보통 인쇄 적합 추정";
+        slot.qualityToken = "2단계-보통인쇄적합추정";
+      } else if (effectiveShortPx >= 1000) {
         badge.className = "pa-qual-badge pa-qual-fair";
-        badge.textContent = "3단계: 보통·인쇄 가능 화질";
+        badge.textContent = `3단계: 주의, 다소 흐릴 수 있음 (짧은변 ${effectiveShortPx}px)`;
+        slot.qualityLevel = "3단계_주의";
+        slot.qualityLabel = "주의, 다소 흐릴 수 있음";
+        slot.qualityToken = "3단계-주의다소흐릴수있음";
       } else {
         badge.className = "pa-qual-badge pa-qual-warn";
-        badge.textContent = "4단계: 주의·저화질 흐림 예상";
+        badge.textContent = `4단계: 저화질 재업로드 혹은 상담필요 (짧은변 ${effectiveShortPx}px)`;
+        slot.qualityLevel = "4단계_주의";
+        slot.qualityLabel = "저화질 재업로드 혹은 상담필요";
+        slot.qualityToken = "4단계-저화질재업로드상담필요";
       }
     }
 
@@ -3942,6 +3973,7 @@
       sideSlots.back.panY = 0;
       layoutCardFrame();
       renderEditorCanvas();
+      evaluateImageQuality();
     });
 
     document.getElementById("paRotateImgBtn").addEventListener("click", () => {
@@ -4308,6 +4340,7 @@
           panX: sideSlots.front.panX,
           panY: sideSlots.front.panY,
           templateObj: null,
+          qualityToken: sideSlots.front.qualityToken || "1단계-고화질추정",
           guideDataUrl: frontGuide
         },
         backSlot: isDoubleSidedMode() ? {
@@ -4319,6 +4352,7 @@
           panX: sideSlots.back.panX,
           panY: sideSlots.back.panY,
           templateObj: sideSlots.back.templateObj || null,
+          qualityToken: sideSlots.back.qualityToken || "1단계-고화질추정",
           textContent: sideSlots.back.textContent,
           textFont: sideSlots.back.textFont,
           textColor: sideSlots.back.textColor,
@@ -4819,24 +4853,27 @@
         const seqToken = `${idx + 1}-${totalCardGroups}`;
 
         if (item.backSlot) {
+          const frontQualToken = sanitizeToken(item.frontSlot.qualityToken || "1단계-고화질추정", "1단계-고화질추정");
           const frontPrintDataUrl = exportHighResPhotocardCrop(item.frontSlot, item.isPortrait, false);
-          const frontFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_양면앞_${magnetToken}_${sameQtyToken}_${seqToken}.png`;
+          const frontFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_양면앞_${magnetToken}_${sameQtyToken}_${seqToken}_${frontQualToken}.png`;
           uploadTasks.push({
             label: `${idx + 1}번 시안 앞면 (${bd.totalQty}장)`,
             printDataUrl: frontPrintDataUrl,
             printFileName: frontFileName
           });
 
+          const backQualToken = sanitizeToken(item.backSlot.qualityToken || "1단계-고화질추정", "1단계-고화질추정");
           const backPrintDataUrl = exportHighResPhotocardCrop(item.backSlot, item.isPortrait, true);
-          const backFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_양면뒤_${magnetToken}_${sameQtyToken}_${seqToken}.png`;
+          const backFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_양면뒤_${magnetToken}_${sameQtyToken}_${seqToken}_${backQualToken}.png`;
           uploadTasks.push({
             label: `${idx + 1}번 시안 뒷면 (${bd.totalQty}장)`,
             printDataUrl: backPrintDataUrl,
             printFileName: backFileName
           });
         } else {
+          const frontQualToken = sanitizeToken(item.frontSlot.qualityToken || "1단계-고화질추정", "1단계-고화질추정");
           const frontPrintDataUrl = exportHighResPhotocardCrop(item.frontSlot, item.isPortrait, false);
-          const frontFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_단면_${magnetToken}_${sameQtyToken}_${seqToken}.png`;
+          const frontFileName = `${safeCustomer}_${safeOrderCode}_포토카드_${thicknessToken}_${finishToken}_단면_${magnetToken}_${sameQtyToken}_${seqToken}_${frontQualToken}.png`;
           uploadTasks.push({
             label: `${idx + 1}번 시안 (${bd.totalQty}장)`,
             printDataUrl: frontPrintDataUrl,
